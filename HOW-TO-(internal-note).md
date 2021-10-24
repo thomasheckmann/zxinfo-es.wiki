@@ -46,4 +46,4 @@ node index.js
 When finished the following new files are created:
 - md5db_new.csv (new md5db dump)
 - notfound.txt - list of files not found or with errors
-
+- 'data/md5hash' - JSON files to be imported into Elasticsearch
