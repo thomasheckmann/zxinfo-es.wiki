@@ -34,3 +34,10 @@ The 'assets' folder should contain all fields from the following 'repositories':
 - WOS June 2017 archive
 - TOSEC 2020 Archive
 
+Before running the new check, make sure the 'md5db.csv' are updated with the version generated at latest run.
+```
+cd zxinfo-hash-check
+mv md5db_new.csv md5db.csv
+node index.js
+```
+
