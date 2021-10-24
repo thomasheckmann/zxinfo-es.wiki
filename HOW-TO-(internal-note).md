@@ -51,3 +51,18 @@ When finished the following new files are created:
 - 'data/md5hash' - JSON files to be imported into Elasticsearch
 
 **IMPORTANT: JSON are only created for files not found in the md5db.csv**
+
+## Create entries
+Before creating documents cleanup is recommended:
+
+```
+cd ../zxinfo-es
+
+find data/entries/ -type f -name "*.json" -exec rm -rf {} \;
+
+node --max-old-space-size=8192 create-entries-documents.js --all 2> zxscreens.txt
+```
+**NOTE:**
+
+- Running the create-zxinfo-documents is known to fail, but all documents are created
+- zxscreens.txt contains filenames for screenshots that needs to be converted (later step)
