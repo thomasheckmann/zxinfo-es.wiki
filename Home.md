@@ -28,3 +28,9 @@ cd ../zxinfo-db
 
 When the ZXDB mariaDB instance is ready, phpMyAdmin are available at localhost:8080
 
+## Update md5 checksum for all files
+The 'assets' folder should contain all fields from the following 'repositories':
+- spectrumcomputing.co.uk (run syncSC.sh to syncronize)
+- WOS June 2017 archive
+- TOSEC 2020 Archive
+
