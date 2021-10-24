@@ -1,1 +1,30 @@
-Welcome to the zxinfo-es wiki!
+# How to create the ZXINFO Elasticsearch instance (for ZXINFO API + WEB)
+
+Requirements:
+
+- Docker
+
+### Creating the Elasticsearch instance for ZXInfo API requires the following steps:
+
+- populate mariaDB with latest ZXDB
+- calculate md5hash for all files in ZXDB
+
+## Populate mariaDB with latest ZXDB
+Latest ZXDB are available on it's [github page](https://github.com/zxdb/ZXDB) together with detailed documentation. Notice the version number for ZXDB_mysql.sql - for example 1.0.83 (we will refer to this later as ZXDB version).
+
+Copy the files `ZXDB_mysql.sql` and `ZXDB_help_search.sql` from ZXDB. Rename ZXDB_mysql.sql to include the version, e.g. `ZXDB_mysql_1.0.83.sql`
+
+Run `createZXDBcontainer.sh <zxdb_version>` to create containers with mariaDB populated with data for a particular version and a container for phpmyadmin to access the database.
+
+```
+cd ZXDB
+git pull
+cp ZXDB_mysql.sql ../zxinfo-db/ZXDB_mysql_1.0.83.sql
+cp ZXDB_help_search.sql ../zxinfo-db/
+
+cd ../zxinfo-db
+./createZXDBcontainer.sh 1.0.83
+```
+
+When the ZXDB mariaDB instance is ready, phpMyAdmin are available at localhost:8080
+
