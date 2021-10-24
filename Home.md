@@ -30,14 +30,20 @@ When the ZXDB mariaDB instance is ready, phpMyAdmin are available at localhost:8
 
 ## Update md5 checksum for all files
 The 'assets' folder should contain all fields from the following 'repositories':
-- spectrumcomputing.co.uk (run syncSC.sh to syncronize)
-- WOS June 2017 archive
-- TOSEC 2020 Archive
+- spectrumcomputing.co.uk (spectrumcomputing.co.uk) (run syncSC.sh to syncronize)
+- WOS June 2017 archive (World of Spectrum June 2017 Mirror)
+- TOSEC 2020 Archive (TOSEC_2020)
 
 Before running the new check, make sure the 'md5db.csv' are updated with the version generated at latest run.
 ```
-cd zxinfo-hash-check
+cd assets
+./syncSC.sh
+
+cd ../zxinfo-hash-check
 mv md5db_new.csv md5db.csv
 node index.js
 ```
+When finished the following new files are created:
+- md5db_new.csv (new md5db dump)
+- notfound.txt - list of files not found or with errors
 
