@@ -66,3 +66,14 @@ node --max-old-space-size=8192 create-entries-documents.js --all 2> zxscreens.tx
 
 - Running the create-zxinfo-documents is known to fail, but all documents are created
 - zxscreens.txt contains filenames for screenshots that needs to be converted (later step)
+
+## Mapping and import into Elasicsearch
+A running instance of Elasticsearch must be running, for example use the setup supplied and if upgrading a cleanup is recommended:
+
+```
+docker-compose up -d
+
+curl -XDELETE 'http://localhost:9200/zxinfo_games*'
+(cd ./Scripts/ && ./createEntries.sh)
+```
+
