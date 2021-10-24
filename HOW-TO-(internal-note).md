@@ -42,6 +42,8 @@ cd assets
 cd ../zxinfo-hash-check
 mv md5db_new.csv md5db.csv
 node index.js
+
+cp -R data/md5hash ../zxinfo-es/data
 ```
 When finished the following new files are created:
 - md5db_new.csv (new md5db dump)
