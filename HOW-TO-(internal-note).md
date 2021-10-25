@@ -77,3 +77,15 @@ curl -XDELETE 'http://localhost:9200/zxinfo_games*'
 (cd ./Scripts/ && ./createEntries.sh)
 ```
 
+## Convert entry screenshots
+Screenshot references in the zxscreen.txt file (create when generation JSON documents) needs to be converted from .scr to .png/gif (.gif if flash is used). Cleanup before processing screens are recommended.
+
+```
+find data/screens/ -type f -name "*.json" -exec rm -rf {} \;
+
+(cd UpdateScreens && php convert.php)
+
+node update-new-screens.js data/screens/
+```
+
+
