@@ -91,3 +91,14 @@ node update-new-screens.js data/screens/
 ```
 node update-md5hash.js data/md5hash/
 ```
+
+# Publishing to ZXInfo
+```
+cd Scripts/transfer
+./export_zxinfo.sh
+
+ssh 135.181.195.52
+cd git/zxinfo-es/scripts/transfer/
+./import_zxinfo.sh
+
+```
