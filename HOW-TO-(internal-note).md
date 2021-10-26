@@ -87,5 +87,7 @@ find data/screens/ -type f -name "*.json" -exec rm -rf {} \;
 
 node update-new-screens.js data/screens/
 ```
-
-
+## Import MD5/SHA512 hash
+```
+node update-md5hash.js data/md5hash/
+```
