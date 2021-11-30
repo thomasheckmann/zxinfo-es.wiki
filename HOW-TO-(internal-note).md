@@ -94,6 +94,10 @@ node update-md5hash.js data/md5hash/
 
 # Publishing to ZXInfo
 ```
+cd ../asstes
+./update_ZXINFO.sh
+
+cd ../zxinfo-es
 cd Scripts/transfer
 ./export_zxinfo.sh
 
