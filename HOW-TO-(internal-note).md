@@ -101,13 +101,13 @@ cd ../zxinfo-es
 cd Scripts/transfer
 ./export_zxinfo.sh
 
-ssh 135.181.195.52
+ssh -i ~/.ssh/thishost-rsync-key kolbeck@135.181.195.52
 cd git/zxinfo-es/scripts/transfer/
 ./import_zxinfo.sh
 
 ```
 ## update swagger (api)
-ssh 135.181.195.52
+ssh -i ~/.ssh/thishost-rsync-key kolbeck@135.181.195.52
 git pull
 NODE_ENV=development PORT=8300 DEBUG=zxinfo-api-v3:* nodemon --ignorpublic/javascripts/config.js --exec npm start
 
