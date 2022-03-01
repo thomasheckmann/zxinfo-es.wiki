@@ -108,12 +108,16 @@ cd git/zxinfo-es/scripts/transfer/
 
 ```
 ## update swagger (api)
+```
 ssh -i ~/.ssh/thishost-rsync-key kolbeck@135.181.195.52
 git pull
 NODE_ENV=development PORT=8300 DEBUG=zxinfo-api-v3:* nodemon --ignorpublic/javascripts/config.js --exec npm start
+```
 
 ## update vue
-ssh zxinfo.dk
+```
+ssh  -i ~/.ssh/thishost-rsync-key kolbeck@zxinfo.dk
 
 git pull
 docker-compose up -d --no-deps --build zxinfo-vue
+```
