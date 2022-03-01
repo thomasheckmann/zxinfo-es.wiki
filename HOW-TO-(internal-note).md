@@ -118,7 +118,10 @@ git commit -m "ZXDB update"
 git push
 
 ssh -i ~/.ssh/thishost-rsync-key kolbeck@135.181.195.52
+cd /git/zxinfo-api-v3
 git pull
+
+# IF restart is required
 NODE_ENV=development PORT=8300 DEBUG=zxinfo-api-v3:* nodemon --ignorpublic/javascripts/config.js --exec npm start
 ```
 
