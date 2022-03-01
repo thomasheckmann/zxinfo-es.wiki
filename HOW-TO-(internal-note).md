@@ -109,6 +109,14 @@ cd git/zxinfo-es/scripts/transfer/
 ```
 ## update swagger (api)
 ```
+cd zxinfo-api-v3/public
+edit swagger_v3.yaml
+- change update date
+- changeling
+git add swagger_v3.yaml
+git commit -m "ZXDB update"
+git push
+
 ssh -i ~/.ssh/thishost-rsync-key kolbeck@135.181.195.52
 git pull
 NODE_ENV=development PORT=8300 DEBUG=zxinfo-api-v3:* nodemon --ignorpublic/javascripts/config.js --exec npm start
