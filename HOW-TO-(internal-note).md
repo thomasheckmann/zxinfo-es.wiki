@@ -107,7 +107,7 @@ cd git/zxinfo-es/scripts/transfer/
 ./import_zxinfo.sh
 
 ```
-## update swagger (api)
+## Update swagger (api)
 ```
 cd zxinfo-api-v3/public
 edit swagger_v3.yaml
@@ -127,8 +127,20 @@ NODE_ENV=development PORT=8300 DEBUG=zxinfo-api-v3:* nodemon --ignorpublic/javas
 
 ## update vue
 ```
-ssh  -i ~/.ssh/thishost-rsync-key kolbeck@zxinfo.dk
 
+# create what's new
+- stop Elasticsearch
+- start previous one
+node change-log.js --esurl http://localhost:9200 --esindex zxinfo_games --json_dir data/entries/
+cp news.json ../zxinfo-vue/src/
+cd ../zxinfo-vue
+- edit src/views/Home.vue (update date)
+git add src/news.json src/views/Home.vue
+git commit -m "ZXDB update"
+git push
+
+ssh  -i ~/.ssh/thishost-rsync-key kolbeck@zxinfo.dk
+cd git/zxinfo-vue
 git pull
 docker-compose up -d --no-deps --build zxinfo-vue
 ```
