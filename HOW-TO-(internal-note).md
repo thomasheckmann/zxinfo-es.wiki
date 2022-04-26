@@ -72,7 +72,7 @@ A running instance of Elasticsearch must be running, for example use the setup s
 
 ```
 docker-compose up -d
-(alternative: docker run -d --name zxinfo-es_1_0.86 -p 9200:9200 blacktop/elasticsearch)
+(alternative: docker run -d --name zxinfo-es_1_0.86 -p 9200:9200 blacktop/elasticsearch:7.17)
 
 curl -XDELETE 'http://localhost:9200/zxinfo_games*'
 (cd ./Scripts/ && ./createEntries.sh)
@@ -118,7 +118,7 @@ git commit -m "ZXDB update"
 git push
 
 ssh -i ~/.ssh/thishost-rsync-key kolbeck@135.181.195.52
-cd /git/zxinfo-api-v3
+cd ./git/zxinfo-api-v3
 git pull
 
 # IF restart is required
