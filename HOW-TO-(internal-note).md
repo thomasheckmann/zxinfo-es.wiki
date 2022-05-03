@@ -72,9 +72,10 @@ A running instance of Elasticsearch must be running, for example use the setup s
 
 ```
 docker-compose up -d
-(alternative: docker run -d --name zxinfo-es_1_0.86 -p 9200:9200 blacktop/elasticsearch:7.17)
+(alternative: docker run -d --name zxinfo-es_1_0.86 -p 9200:9200 blacktop/elasticsearch:8.1)
 
 curl -XDELETE 'http://localhost:9200/zxinfo_games*'
+curl -GET 'http://localhost:9200/_cat/'
 (cd ./Scripts/ && ./createEntries.sh)
 ```
 
