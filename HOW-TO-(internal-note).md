@@ -104,7 +104,7 @@ cd Scripts/transfer
 ./export_zxinfo.sh
 
 ssh -i ~/.ssh/thishost-rsync-key kolbeck@135.181.195.52
-cd git/zxinfo-es/scripts/transfer/
+cd ./git/zxinfo-es/scripts/transfer/
 ./import_zxinfo.sh
 
 ```
@@ -113,7 +113,7 @@ cd git/zxinfo-es/scripts/transfer/
 cd zxinfo-api-v3/public
 edit swagger_v3.yaml
 - change update date
-- changeling
+
 git add swagger_v3.yaml
 git commit -m "ZXDB update"
 git push
@@ -141,7 +141,7 @@ git commit -m "ZXDB update"
 git push
 
 ssh  -i ~/.ssh/thishost-rsync-key kolbeck@zxinfo.dk
-cd git/zxinfo-vue
+cd ./git/zxinfo-vue
 git pull
 docker-compose up -d --no-deps --build zxinfo-vue
 ```
