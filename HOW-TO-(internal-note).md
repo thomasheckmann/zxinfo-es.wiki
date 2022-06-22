@@ -94,17 +94,34 @@ node update-new-screens.js data/screens/
 node update-md5hash.js data/md5hash/
 ```
 
-# PREPARE new Release
+# PREPARE new release
 ## Update swagger (api)
 ```
-cd zxinfo-api-v3/public
-edit swagger_v3.yaml
+cd ../zxinfo-api-v3/public
+open -a "Visual Studio Code" swagger_v3.yaml
 - change update date
 
 git add swagger_v3.yaml
 git commit -m "ZXDB update"
 git push
 
+## Update WebApp (Vue)
+```
+
+# create what's new
+Creating 'what's new' requires the previous ES instance, which is compared to the newly generated JSON documents. For example:
+* stop Elasticsearch (current 1.0.126)
+* start previous one (1.0.124)
+
+```
+node change-log.js --esurl http://localhost:9200 --esindex zxinfo_games --json_dir data/entries/
+cp news.json ../zxinfo-vue/src/
+cd ../zxinfo-vue
+- edit src/views/Home.vue (update date)
+git add src/news.json src/views/Home.vue
+git commit -m "ZXDB update"
+git push
+```
 
 # Publishing to ZXInfo
 ```
@@ -130,19 +147,7 @@ git pull
 NODE_ENV=development PORT=8300 DEBUG=zxinfo-api-v3:* nodemon --ignorpublic/javascripts/config.js --exec npm start
 ```
 
-## update vue
-```
 
-# create what's new
-- stop Elasticsearch
-- start previous one
-node change-log.js --esurl http://localhost:9200 --esindex zxinfo_games --json_dir data/entries/
-cp news.json ../zxinfo-vue/src/
-cd ../zxinfo-vue
-- edit src/views/Home.vue (update date)
-git add src/news.json src/views/Home.vue
-git commit -m "ZXDB update"
-git push
 
 ssh  -i ~/.ssh/thishost-rsync-key kolbeck@zxinfo.dk
 cd ./git/zxinfo-vue
