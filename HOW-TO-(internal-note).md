@@ -36,7 +36,7 @@ The 'assets' folder should contain all files from the following 'repositories':
 
 Before running the new check, make sure the 'md5db.csv' are updated with the version generated at latest run.
 ```
-cd assets
+cd ../assets
 ./syncSC.sh
 
 cd ../zxinfo-hash-check
