@@ -106,7 +106,6 @@ git commit -m "ZXDB update"
 git push
 
 ## Update WebApp (Vue)
-```
 
 # create what's new
 Creating 'what's new' requires the previous ES instance, which is compared to the newly generated JSON documents. For example:
