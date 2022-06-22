@@ -94,9 +94,21 @@ node update-new-screens.js data/screens/
 node update-md5hash.js data/md5hash/
 ```
 
+# PREPARE new Release
+## Update swagger (api)
+```
+cd zxinfo-api-v3/public
+edit swagger_v3.yaml
+- change update date
+
+git add swagger_v3.yaml
+git commit -m "ZXDB update"
+git push
+
+
 # Publishing to ZXInfo
 ```
-cd ../asstes
+cd ../assets
 ./update_ZXINFO.sh
 
 cd ../zxinfo-es
@@ -108,15 +120,7 @@ cd ./git/zxinfo-es/scripts/transfer/
 ./import_zxinfo.sh
 
 ```
-## Update swagger (api)
-```
-cd zxinfo-api-v3/public
-edit swagger_v3.yaml
-- change update date
 
-git add swagger_v3.yaml
-git commit -m "ZXDB update"
-git push
 
 ssh -i ~/.ssh/thishost-rsync-key kolbeck@135.181.195.52
 cd ./git/zxinfo-api-v3
