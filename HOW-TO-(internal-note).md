@@ -114,10 +114,12 @@ Creating 'what's new' requires the previous ES instance, which is compared to th
 * start previous one (1.0.124)
 
 ```
+cd ../../zxinfo-es/
 node change-log.js --esurl http://localhost:9200 --esindex zxinfo_games --json_dir data/entries/
 cp news.json ../zxinfo-vue/src/
 cd ../zxinfo-vue
-- edit src/views/Home.vue (update date)
+open -a "Visual Studio Code" src/views/Home.vue
+- (update date)
 git add src/news.json src/views/Home.vue
 git commit -m "ZXDB update"
 git push
@@ -125,13 +127,15 @@ git push
 
 # Publishing to ZXInfo
 ```
+# update assets, e.g. new generated screenshots
 cd ../assets
 ./update_ZXINFO.sh
 
-cd ../zxinfo-es
-cd Scripts/transfer
+# export ES instance and transfer to host
+cd ../zxinfo-es/Scripts/transfer
 ./export_zxinfo.sh
 
+# remote to ES host and import new ES instance
 ssh -i ~/.ssh/thishost-rsync-key kolbeck@135.181.195.52
 cd ./git/zxinfo-es/scripts/transfer/
 ./import_zxinfo.sh
