@@ -108,7 +108,7 @@ git push
 
 ## Update WebApp (Vue)
 
-# create what's new
+### create what's new
 Creating 'what's new' requires the previous ES instance, which is compared to the newly generated JSON documents. For example:
 * stop Elasticsearch (current 1.0.126)
 * start previous one (1.0.124)
@@ -124,6 +124,22 @@ git add src/news.json src/views/Home.vue
 git commit -m "ZXDB update"
 git push
 ```
+# Test new version (local)
+Switch back to newly created ES instance
+* stop previous one (1.0.124)
+* start Elasticsearch (current 1.0.126)
+
+```
+# start API
+cd ../zxinfo-api-v3/
+NODE_ENV=development PORT=8300 DEBUG=zxinfo-api-v3:* nodemon --ignorpublic/javascripts/config.js --exec npm start
+
+# start webapp
+cd ../zxinfo-vue/
+npm run serve
+```
+Test localhost:8081
+
 
 # Publishing to ZXInfo
 ```
