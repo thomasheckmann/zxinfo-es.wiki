@@ -161,6 +161,8 @@ cd ../../../zxinfo-api-v3/
 git pull
 logout
 
+# Check deployment on: https://api.zxinfo.dk/v3/ (check update date)
+
 # IF restart is required
 NODE_ENV=development PORT=8300 DEBUG=zxinfo-api-v3:* nodemon --ignorpublic/javascripts/config.js --exec npm start
 
