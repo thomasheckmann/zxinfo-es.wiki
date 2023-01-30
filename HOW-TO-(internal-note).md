@@ -44,6 +44,10 @@ cd ../zxinfo-hash-check
 mv md5db_new.csv md5db.csv
 node index.js
 
+# update with extra repos
+# - zx81stuff
+node update_extra_repro.js --file extra_repos/zx81stuff.co.uk.csv
+
 cp -R data/md5hash ../zxinfo-es/data
 ```
 When finished the following new files are created:
