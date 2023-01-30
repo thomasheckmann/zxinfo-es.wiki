@@ -22,7 +22,7 @@ git pull
 cp ZXDB_mysql.sql ../zxinfo-db/ZXDB_mysql_1.0.83.sql
 cp scripts/ZXDB_help_search.sql ../zxinfo-db/
 
-# STOP any running mariadb instances
+# STOP any running mariadb & phpMyAdmin instances
 cd ../zxinfo-db
 ./createZXDBcontainer.sh 1.0.83
 ```
