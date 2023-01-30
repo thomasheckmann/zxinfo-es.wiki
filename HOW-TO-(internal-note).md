@@ -144,6 +144,8 @@ cd ../zxinfo-vue/
 npm run serve
 ```
 Test localhost:8081
+Test filecheck: sc - http://localhost:8300/v3/filecheck/78891f02d2f13f02aece7e6201d90c6fcbabcfa5670af93fc5e8c430d98332dfdc28c1945d636c3d74d6c0e2ba5b0ae7a5368f0b3a4c623857f4ad35dcd08508
+Test filecheck: ZX81 Stuff - http://localhost:8300/v3/filecheck/e38c6a71cda106282f67d97ce3e94c70c21630702f0f97ae0813a3692e0af179e44b683e270e9598985b6ef847f1f8fc7b0208dc680536c8072ba59298a9ccec
 
 
 # Publishing to ZXInfo
