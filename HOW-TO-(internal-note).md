@@ -169,12 +169,14 @@ cd ../zxinfo-es/Scripts/transfer
 
 # remote to ES host and import new ES instance
 ssh -i ~/.ssh/thishost-rsync-key kolbeck@135.181.195.52
+screen -dr
 cd ./git/zxinfo-es/scripts/transfer/
 ./import_zxinfo.sh
 
 # update swagger/API info
 cd ../../../zxinfo-api-v3/
 git pull
+ctrl-a d (detach screen)
 logout
 
 # Check deployment on: https://api.zxinfo.dk/v3/ (check update date)
@@ -187,5 +189,15 @@ ssh  -i ~/.ssh/thishost-rsync-key kolbeck@zxinfo.dk
 cd ./git/zxinfo-vue
 git pull
 docker-compose up -d --no-deps --build zxinfo-vue
+```
+
+# Clean up Elastic
+```
+ssh -i ~/.ssh/thishost-rsync-key kolbeck@135.181.195.52
+screen -dr
+curl -GET 'http://localhost:9200/_cat/aliases'
+# NOTE the zxinfo_games alias - this should NOT be deleted
+curl -GET 'http://localhost:9200/_cat/indices'
+curl -XDELETE http://localhost:9200/zxinfo-20220830-131257
 
 ```
