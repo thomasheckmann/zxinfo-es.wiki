@@ -106,9 +106,7 @@ cd ../zxinfo-api-v3/public
 open -a "Visual Studio Code" swagger_v3.yaml
 - change update date
 
-git add swagger_v3.yaml
-git commit -m "ZXDB update"
-git push
+git add swagger_v3.yaml && git commit -m "ZXDB update" && git push
 ```
 
 ## Update WebApp (Vue)
@@ -119,15 +117,15 @@ Creating 'what's new' requires the previous ES instance, which is compared to th
 * start previous one (1.0.124)
 
 ```
+curl -GET 'http://localhost:9200/_cat/'
+
 cd ../../zxinfo-es/
 node change-log.js --esurl http://localhost:9200 --esindex zxinfo_games --json_dir data/entries/
 cp news.json ../zxinfo-vue/src/
 cd ../zxinfo-vue
 open -a "Visual Studio Code" src/views/Home.vue
 - (update date)
-git add src/news.json src/views/Home.vue
-git commit -m "ZXDB update"
-git push
+git add src/news.json src/views/Home.vue && git commit -m "ZXDB update" && git push
 ```
 # Test new version (local)
 Switch back to newly created ES instance
