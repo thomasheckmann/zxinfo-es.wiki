@@ -41,8 +41,7 @@ cd ../assets
 ./syncSC.sh
 
 cd ../zxinfo-hash-check
-mv md5db_new.csv md5db.csv
-node index.js
+mv md5db_new.csv md5db.csv && node index.js
 
 # update with extra repos
 # - zx81stuff
