@@ -97,6 +97,7 @@ node update-new-screens.js data/screens/
 ```
 node update-md5hash.js data/md5hash/
 ```
+# Unit testing can be done here
 
 # PREPARE new release
 ## Update swagger (api)
