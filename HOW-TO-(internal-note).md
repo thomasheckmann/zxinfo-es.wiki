@@ -5,6 +5,7 @@ Basic requirements:
 
 - Docker v20
 - NodeJS v18
+- https://stackedit.io/
 
 ## Creating the Elasticsearch instance for ZXInfo API requires the following steps:
 
