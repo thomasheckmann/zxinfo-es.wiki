@@ -1,13 +1,25 @@
+
 # How to create the ZXINFO Elasticsearch instance (for ZXINFO API + WEB)
 
-Requirements:
+Basic requirements:
 
-- Docker
+- Docker v20
+- NodeJS v18
 
-### Creating the Elasticsearch instance for ZXInfo API requires the following steps:
+## Creating the Elasticsearch instance for ZXInfo API requires the following steps:
 
 - populate mariaDB with latest ZXDB
-- calculate md5hash for all files in ZXDB
+- create JSON for all entries
+- update JSON with pre-generated screenshots (convert from SCR to PNG/GIF)
+- calculate md5hash for all files in ZXDB (for filecheck endPoint)
+
+### Setup NodeJS environment
+The programs needed to create the data files, needs to know what version of ZXDB it's building for - as well as what was the last published version.
+
+Editing the file **.env** to match new version of ZXDB and make environment ready to build:
+```
+cd ~/Public/ZXINFO &&./setENV.sh
+```
 
 ## Populate mariaDB with latest ZXDB
 Latest ZXDB are available on it's [github page](https://github.com/zxdb/ZXDB) together with detailed documentation. Notice the version number for ZXDB_mysql.sql - for example 1.0.83 (we will refer to this later as ZXDB version).
@@ -17,14 +29,12 @@ Copy the files `ZXDB_mysql.sql` and `ZXDB_help_search.sql` from ZXDB. Rename ZXD
 Run `createZXDBcontainer.sh <zxdb_version>` to create containers with mariaDB populated with data for a particular version and a container for phpmyadmin to access the database.
 
 ```
-cd ZXDB
-git pull
-cp ZXDB_mysql.sql ../zxinfo-db/ZXDB_mysql_1.0.83.sql
+cd ZXDB && git pull
+cp ZXDB_mysql.sql ../zxinfo-db/ZXDB_mysql_$ZXDB_NEW.sql
 cp scripts/ZXDB_help_search.sql ../zxinfo-db/
 
 # STOP any running mariadb & phpMyAdmin instances
-cd ../zxinfo-db
-./createZXDBcontainer.sh 1.0.83
+cd ../zxinfo-db && ./createZXDBcontainer.sh $ZXDB_NEW && ./wait-for-mysql.sh
 ```
 
 When the ZXDB mariaDB instance is ready, phpMyAdmin are available at localhost:8080
@@ -64,7 +74,7 @@ cd ../zxinfo-es
 
 find data/entries/ -type f -name "*.json" -exec rm -rf {} \;
 
-node --max-old-space-size=8192 create-entries-documents.js --all 2> zxscreens.txt
+node --max-old-space-size=8192 create-entries-documents.js --all
 ```
 **NOTE:**
 
@@ -74,13 +84,24 @@ node --max-old-space-size=8192 create-entries-documents.js --all 2> zxscreens.tx
 ## Mapping and import into Elasicsearch
 A running instance of Elasticsearch must be running, for example use the setup supplied and if upgrading a cleanup is recommended:
 
+If using docker
 ```
 docker-compose up -d
-(alternative: docker run -d --name zxinfo-es_1_0.86 -p 9200:9200 blacktop/elasticsearch:8.1)
+```
+or as an alternative, waiting for Elasticsearch to be ready
+```
+docker run -d --name zxinfo-es_$ZXDB_NEW -p 9200:9200 blacktop/elasticsearch:8.1 && ./wait-for-elasticsearch.sh localhost:9200
+```
+Import the generated JSON into Elasticsearch
+```
+(cd ./Scripts/ && ./createEntries.sh)
+```
 
+-- NOTE USED, replaced by the wait-for-elasticsearch.sh script
+```
 curl -XDELETE 'http://localhost:9200/zxinfo_games*'
 curl -GET 'http://localhost:9200/_cat/'
-(cd ./Scripts/ && ./createEntries.sh)
+
 ```
 
 ## Convert entry screenshots
