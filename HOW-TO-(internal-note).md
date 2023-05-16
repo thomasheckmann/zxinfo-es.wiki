@@ -5,7 +5,6 @@ Basic requirements:
 
 - Docker v20
 - NodeJS v18
-- https://stackedit.io/
 
 ## Creating the Elasticsearch instance for ZXInfo API requires the following steps:
 
@@ -21,6 +20,7 @@ Editing the file **.env** to match new version of ZXDB and make environment read
 ```
 cd ~/Public/ZXINFO &&./setENV.sh
 ```
+Check $ZXDB_NEW is set correct
 
 ## Populate mariaDB with latest ZXDB
 Latest ZXDB are available on it's [github page](https://github.com/zxdb/ZXDB) together with detailed documentation. Notice the version number for ZXDB_mysql.sql - for example 1.0.83 (we will refer to this later as ZXDB version).
@@ -35,7 +35,7 @@ cp ZXDB_mysql.sql ../zxinfo-db/ZXDB_mysql_$ZXDB_NEW.sql
 cp scripts/ZXDB_help_search.sql ../zxinfo-db/
 
 # STOP any running mariadb & phpMyAdmin instances
-cd ../zxinfo-db && ./createZXDBcontainer.sh $ZXDB_NEW && ./wait-for-mysql.sh
+cd ../zxinfo-db && ./createZXDBcontainer.sh $ZXDB_NEW && ./wait-for-mysql.sh $ZXDB_NEW
 ```
 
 When the ZXDB mariaDB instance is ready, phpMyAdmin are available at localhost:8080
@@ -134,15 +134,11 @@ git add swagger_v3.yaml && git commit -m "ZXDB update" && git push
 ## Update WebApp (Vue)
 
 ### create what's new
-Creating 'what's new' requires the previous ES instance, which is compared to the newly generated JSON documents. For example:
-* stop Elasticsearch (current 1.0.126)
-* start previous one (1.0.124)
+Creating 'what's new' requires the previous ES instance, which is compared to the newly generated JSON documents. It uses the environment variables ZXDB_NEW & ZXDB_OLD
 
 ```
-curl -GET 'http://localhost:9200/_cat/'
-
 cd ../../zxinfo-es/
-node change-log.js --esurl http://localhost:9200 --esindex zxinfo_games --json_dir data/entries/
+node change-log.js
 cp news.json ../zxinfo-vue/src/
 cd ../zxinfo-vue
 open -a "Visual Studio Code" src/views/Home.vue
