@@ -16,9 +16,9 @@ Basic requirements:
 ### Setup NodeJS environment
 The programs needed to create the data files, needs to know what version of ZXDB it's building for - as well as what was the last published version.
 
-Editing the file **.env** to match new version of ZXDB and make environment ready to build:
+Editing the file **zxinfo-es/.env** to match new version of ZXDB and make environment ready to build:
 ```
-cd ~/Public/ZXINFO &&./setENV.sh
+cd ~/Public/ZXINFO && source ./setENV.sh
 ```
 Check $ZXDB_NEW is set correct
 
