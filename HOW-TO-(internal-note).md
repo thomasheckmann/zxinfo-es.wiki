@@ -34,7 +34,7 @@ Run `createZXDBcontainer.sh <zxdb_version>` to create containers with mariaDB po
 
 ```
 cd ZXDB && git pull
-cp ZXDB_mysql.sql ../zxinfo-db/ZXDB_mysql_$ZXDB_NEW.sql
+unzip ZXDB_mysql.sql.zip && cp ZXDB_mysql.sql ../zxinfo-db/ZXDB_mysql_$ZXDB_NEW.sql
 cp scripts/ZXDB_help_search.sql ../zxinfo-db/
 
 # STOP any running mariadb & phpMyAdmin instances
