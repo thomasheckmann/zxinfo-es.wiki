@@ -18,7 +18,10 @@ The programs needed to create the data files, needs to know what version of ZXDB
 
 Editing the file **zxinfo-es/.env** to match new version of ZXDB and make environment ready to build:
 ```
+vi ~/Public/ZXINFO/zxinfo-es/.env
 cd ~/Public/ZXINFO && source ./setENV.sh
+
+echo $ZXDB_NEW
 ```
 Check $ZXDB_NEW is set correct
 
