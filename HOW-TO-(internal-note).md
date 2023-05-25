@@ -70,12 +70,8 @@ When finished the following new files are created:
 **IMPORTANT: JSON are only created for files not found in the md5db.csv**
 
 ## Create entries
-Before creating documents cleanup is recommended:
-
 ```
 cd ../zxinfo-es
-
-find data/entries/ -type f -name "*.json" -exec rm -rf {} \;
 
 node --max-old-space-size=8192 create-entries-documents.js --all
 ```
