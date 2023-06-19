@@ -198,6 +198,9 @@ logout
 # IF restart is required
 NODE_ENV=development PORT=8300 DEBUG=zxinfo-api-v3:* nodemon --ignorpublic/javascripts/config.js --exec npm start
 
+# TEST API
+cd ../zxinfo-api-v3 && node --test
+
 ## Update WebApp
 ssh  -i ~/.ssh/thishost-rsync-key kolbeck@zxinfo.dk
 cd ./git/zxinfo-vue
