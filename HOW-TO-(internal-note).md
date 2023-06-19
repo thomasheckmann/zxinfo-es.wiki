@@ -155,7 +155,7 @@ NODE_ENV=development PORT=8300 DEBUG=zxinfo-api-v3:* nodemon --ignorpublic/javas
 
 # start webapp
 cd ../zxinfo-vue/
-npm run serve
+NODE_OPTIONS=--openssl-legacy-provider yarn run serve
 ```
 
 # Test local setup
