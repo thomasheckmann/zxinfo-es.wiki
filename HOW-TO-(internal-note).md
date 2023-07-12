@@ -57,7 +57,12 @@ cd ../zxinfo-hash-check
 
 ### clean up
 find data/md5hash/ -type f -name "*.json" -exec rm -rf {} \;
-mv md5db_new.csv md5db.csv && node index.js
+
+# clean cache table
+## docker exec -i zxdb_$ZXDB_NEW mysql -uroot -pzxdb1234 zxdb -e "select count(*) from tmp_md5hash;"
+
+## mv md5db_new.csv md5db.csv && node index.js
+echo ""> md5db.csv && node index.js
 
 # update with extra repos
 # - zx81stuff
