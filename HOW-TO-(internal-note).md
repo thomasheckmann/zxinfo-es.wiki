@@ -54,6 +54,9 @@ Before running the new check, make sure the 'md5db.csv' are updated with the ver
 cd ../assets && ./syncSC.sh
 
 cd ../zxinfo-hash-check
+
+### clean up
+find data/md5hash/ -type f -name "*.json" -exec rm -rf {} \;
 mv md5db_new.csv md5db.csv && node index.js
 
 # update with extra repos
