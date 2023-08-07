@@ -50,6 +50,9 @@ The 'assets' folder should contain all files from the following 'repositories':
 - TOSEC 2020 Archive (TOSEC_2020)
 
 Before running the new check, make sure the 'md5db.csv' are updated with the version generated at latest run.
+** NOTE: TO BE RE-WRITTEN **
+
+Re-generate all hash5
 ```
 cd ../assets && ./syncSC.sh
 
@@ -59,9 +62,11 @@ cd ../zxinfo-hash-check
 find data/md5hash/ -type f -name "*.json" -exec rm -rf {} \;
 
 # clean cache table
+## Check tmp_md5hash is empty (or does not exist)
 ## docker exec -i zxdb_$ZXDB_NEW mysql -uroot -pzxdb1234 zxdb -e "select count(*) from tmp_md5hash;"
 
 ## mv md5db_new.csv md5db.csv && node index.js
+## Clear import file (existing md5hash entries)
 echo ""> md5db.csv && node index.js
 
 # update with extra repos
