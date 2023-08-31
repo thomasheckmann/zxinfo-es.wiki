@@ -19,9 +19,7 @@ The programs needed to create the data files, needs to know what version of ZXDB
 Editing the file **zxinfo-es/.env** to match new version of ZXDB and make environment ready to build:
 ```
 vi ~/Public/ZXINFO/zxinfo-es/.env
-cd ~/Public/ZXINFO && source ./setENV.sh
-
-echo $ZXDB_NEW
+cd ~/Public/ZXINFO && source ./setENV.sh && echo $ZXDB_NEW
 ```
 Check $ZXDB_NEW is set correct
 
@@ -34,11 +32,10 @@ Run `createZXDBcontainer.sh <zxdb_version>` to create containers with mariaDB po
 
 ```
 cd ZXDB && git pull
-unzip ZXDB_mysql.sql.zip && cp ZXDB_mysql.sql ../zxinfo-db/ZXDB_mysql_$ZXDB_NEW.sql
-cp scripts/ZXDB_help_search.sql ../zxinfo-db/
+unzip ZXDB_mysql.sql.zip && cp ZXDB_mysql.sql ../zxinfo-db/ZXDB_mysql_$ZXDB_NEW.sql && cp scripts/ZXDB_help_search.sql ../zxinfo-db/
 
 # STOP any running mariadb & phpMyAdmin instances
-cd ../zxinfo-db && ./createZXDBcontainer.sh $ZXDB_NEW && ./wait-for-mysql.sh $ZXDB_NEW
+cd ../zxinfo-db && ./createZXDBcontainer.sh $ZXDB_NEW && ./wait-for-mysql.sh $ZXDB_NEW && ./wait-for-mysql.sh $ZXDB_NEW
 ```
 
 When the ZXDB mariaDB instance is ready, phpMyAdmin are available at localhost:8080
