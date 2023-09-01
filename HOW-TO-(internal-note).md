@@ -153,22 +153,18 @@ http://localhost:8300/v3/filecheck/e38c6a71cda106282f67d97ce3e94c70c21630702f0f9
 # Publishing to ZXInfo
 ```
 # update assets, e.g. new generated screenshots
-cd ../assets
-./update_ZXINFO.sh
+cd ../assets && ./update_ZXINFO.sh
 
 # export ES instance and transfer to host
-cd ../zxinfo-es/Scripts/transfer
-./export_zxinfo.sh
+cd ../zxinfo-es/Scripts/transfer && ./export_zxinfo.sh
 
 # remote to ES host and import new ES instance
 ssh -i ~/.ssh/thishost-rsync-key kolbeck@135.181.195.52
 screen -dr
-cd ./git/zxinfo-es/scripts/transfer/
-./import_zxinfo.sh
+cd ~/git/zxinfo-es/scripts/transfer/ && ./import_zxinfo.sh
 
 # update swagger/API info
-cd ../../../zxinfo-api-v3/
-git pull
+cd ~/git/zxinfo-api-v3/ && git pull
 ctrl-a d (detach screen)
 logout
 
