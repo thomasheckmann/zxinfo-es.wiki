@@ -103,8 +103,7 @@ find data/screens/ -type f -name "*.json" -exec rm -rf {} \;
 # PREPARE new release
 ## Update swagger (api)
 ```
-cd ../zxinfo-api-v3/public
-open -a "Visual Studio Code" swagger_v3.yaml
+cd ../zxinfo-api-v3/public && open -a "Visual Studio Code" swagger_v3.yaml
 - change update date
 
 git add swagger_v3.yaml && git commit -m "ZXDB update" && git push
