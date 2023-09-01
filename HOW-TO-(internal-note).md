@@ -91,17 +91,13 @@ Import the generated JSON into Elasticsearch
 (cd ./Scripts/ && ./createEntries.sh)
 ```
 
-## Convert entry screenshots
+## Convert entry screenshots and import md5hash
 Screenshot references in the zxscreen.txt file (create when generation JSON documents) needs to be converted from .scr to .png/gif (.gif if flash is used). Cleanup before processing screens are recommended.
 
 ```
 find data/screens/ -type f -name "*.json" -exec rm -rf {} \;
 
-(cd UpdateScreens && php convert.php) && node update-new-screens.js data/screens/
-```
-## Import MD5/SHA512 hash
-```
-node update-md5hash.js data/md5hash/
+(cd UpdateScreens && php convert.php) && node update-new-screens.js data/screens/ && node update-md5hash.js data/md5hash/
 ```
 # Unit testing can be done here
 
