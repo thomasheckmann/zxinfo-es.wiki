@@ -175,9 +175,7 @@ NODE_ENV=development PORT=8300 DEBUG=zxinfo-api-v3:* nodemon --ignorpublic/javas
 
 ## Update WebApp
 ssh  -i ~/.ssh/thishost-rsync-key kolbeck@zxinfo.dk
-cd ./git/zxinfo-vue
-git pull
-docker-compose up -d --no-deps --build zxinfo-vue
+cd ./git/zxinfo-vue && git pull && docker-compose up -d --no-deps --build zxinfo-vue
 ```
 
 # Clean up Elastic
