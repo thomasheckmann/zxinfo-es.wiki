@@ -46,44 +46,29 @@ The 'assets' folder should contain all files from the following 'repositories':
 - WOS June 2017 archive (World of Spectrum June 2017 Mirror)
 - TOSEC 2020 Archive (TOSEC_2020)
 
-Before running the new check, make sure the 'md5db.csv' are updated with the version generated at latest run.
-** NOTE: TO BE RE-WRITTEN **
+The md5hash states from previous run are imported from the file 'tmp_downloads_$ZXDB_OLD.csv' & 'md5db_$ZXDB_OLD.csv', so only changes to downloads are processed. 
 
 Re-generate all hash5
 ```
 cd ../assets && ./syncSC.sh
 
-cd ../zxinfo-hash-check
-
 ### clean up
-find data/md5hash/ -type f -name "*.json" -exec rm -rf {} \;
+cd ../zxinfo-hash-check && find data/md5hash/ -type f -name "*.json" -exec rm -rf {} \;
 
-# clean cache table
-## Check tmp_md5hash is empty (or does not exist)
-## docker exec -i zxdb_$ZXDB_NEW mysql -uroot -pzxdb1234 zxdb -e "select count(*) from tmp_md5hash;"
+node index.js
 
-## mv md5db_new.csv md5db.csv && node index.js
-## Clear import file (existing md5hash entries)
-echo ""> md5db.csv && node index.js
-
-# update with extra repos
+# update with extra repos and copy md5hash to data folder
 # - zx81stuff
-node update_extra_repro.js --file extra_repos/zx81stuff.co.uk.csv
-
-cp -R data/md5hash ../zxinfo-es/data
+node update_extra_repro.js --file extra_repos/zx81stuff.co.uk.csv && cp -R data/md5hash ../zxinfo-es/data
 ```
 When finished the following new files are created:
-- md5db_new.csv (new md5db dump)
 - notfound.txt - list of files not found or with errors
 - 'data/md5hash' - JSON files to be imported into Elasticsearch
 
-**IMPORTANT: JSON are only created for files not found in the md5db.csv**
-
 ## Create entries
 ```
-cd ../zxinfo-es
+cd ../zxinfo-es && node --max-old-space-size=8192 create-entries-documents.js --all
 
-node --max-old-space-size=8192 create-entries-documents.js --all
 ```
 **NOTE:**
 
