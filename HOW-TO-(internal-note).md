@@ -91,22 +91,13 @@ Import the generated JSON into Elasticsearch
 (cd ./Scripts/ && ./createEntries.sh)
 ```
 
--- NOTE USED, replaced by the wait-for-elasticsearch.sh script
-```
-curl -XDELETE 'http://localhost:9200/zxinfo_games*'
-curl -GET 'http://localhost:9200/_cat/'
-
-```
-
 ## Convert entry screenshots
 Screenshot references in the zxscreen.txt file (create when generation JSON documents) needs to be converted from .scr to .png/gif (.gif if flash is used). Cleanup before processing screens are recommended.
 
 ```
 find data/screens/ -type f -name "*.json" -exec rm -rf {} \;
 
-(cd UpdateScreens && php convert.php)
-
-node update-new-screens.js data/screens/
+(cd UpdateScreens && php convert.php) && node update-new-screens.js data/screens/
 ```
 ## Import MD5/SHA512 hash
 ```
