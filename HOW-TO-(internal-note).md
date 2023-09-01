@@ -99,7 +99,6 @@ find data/screens/ -type f -name "*.json" -exec rm -rf {} \;
 
 (cd UpdateScreens && php convert.php) && node update-new-screens.js data/screens/ && node update-md5hash.js data/md5hash/
 ```
-# Unit testing can be done here
 
 # PREPARE new release
 ## Update swagger (api)
@@ -117,11 +116,8 @@ git add swagger_v3.yaml && git commit -m "ZXDB update" && git push
 Creating 'what's new' requires the previous ES instance, which is compared to the newly generated JSON documents. It uses the environment variables ZXDB_NEW & ZXDB_OLD
 
 ```
-cd ../../zxinfo-es/
-node change-log.js
-cp news.json ../zxinfo-vue/src/
-cd ../zxinfo-vue
-open -a "Visual Studio Code" src/views/Home.vue
+cd ../../zxinfo-es/ && node change-log.js && cp news.json ../zxinfo-vue/src/
+cd ../zxinfo-vue && open -a "Visual Studio Code" src/views/Home.vue
 - (update date)
 git add src/news.json src/views/Home.vue && git commit -m "ZXDB update" && git push
 ```
@@ -139,8 +135,7 @@ NODE_ENV=development PORT=8300 DEBUG=zxinfo-api-v3:* nodemon --ignorpublic/javas
 cd ../zxinfo-api-v3 && node --test
 
 # start webapp
-cd ../zxinfo-vue/
-NODE_OPTIONS=--openssl-legacy-provider yarn run serve
+cd ../zxinfo-vue/ && NODE_OPTIONS=--openssl-legacy-provider yarn run serve
 ```
 
 # Test local setup
