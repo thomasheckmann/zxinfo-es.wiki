@@ -36,11 +36,11 @@ Copy the files `ZXDB_mysql.sql` and `ZXDB_help_search.sql` from ZXDB. Rename ZXD
 Run `createZXDBcontainer.sh <zxdb_version>` to create containers with mariaDB populated with data for a particular version and a container for phpmyadmin to access the database.
 
 ```
-cd ZXDB && git pull
+cd ~/Public/ZXINFO/ZXDB && git pull
 unzip ZXDB_mysql.sql.zip && cp ZXDB_mysql.sql ../zxinfo-db/ZXDB_mysql_$ZXDB_NEW.sql && cp scripts/ZXDB_help_search.sql ../zxinfo-db/
 
 # STOP any running mariadb & phpMyAdmin instances
-cd ../zxinfo-db && ./createZXDBcontainer.sh $ZXDB_NEW && ./wait-for-mysql.sh $ZXDB_NEW && ./wait-for-mysql.sh $ZXDB_NEW
+cd ~/Public/ZXINFO/zxinfo-db && ./createZXDBcontainer.sh $ZXDB_NEW && ./wait-for-mysql.sh $ZXDB_NEW && ./wait-for-mysql.sh $ZXDB_NEW
 ```
 
 When the ZXDB mariaDB instance is ready, phpMyAdmin are available at localhost:8080
