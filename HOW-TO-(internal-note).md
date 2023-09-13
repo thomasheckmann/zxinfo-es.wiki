@@ -60,7 +60,7 @@ The md5hash states from previous run are imported from the file 'tmp_downloads_$
 `mkdir ~/Public/ZXINFO/zxinfo-data/release-$ZXDB_NEW/md5hash`
 
 ### Generate new set of md5hash files
-`cd ~/Public/ZXINFO/zxinfo-hash-check && node index.js`
+`cd ~/Public/ZXINFO/zxinfo-hash-check && node index.js --output ~/Public/ZXINFO/zxinfo-data/release-$ZXDB_NEW/`
 
 ### Update md5hash values with additional details from other sites
 
