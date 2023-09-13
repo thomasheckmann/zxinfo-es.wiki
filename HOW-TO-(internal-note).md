@@ -56,8 +56,13 @@ The md5hash states from previous run are imported from the file 'tmp_downloads_$
 ### Sync assets from SC website
 `cd ~/Public/ZXINFO/assets && ./syncSC.sh`
 
-Create folder for output:
+### Create folder for generated files with md5hash details
 `mkdir ~/Public/ZXINFO/zxinfo-data/release-$ZXDB_NEW/md5hash`
+
+### Generate new set of md5hash files
+`cd ~/Public/ZXINFO/zxinfo-hash-check && node index.js`
+
+### Update md5hash values with additional details from other sites
 
 ```
 
