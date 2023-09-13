@@ -63,18 +63,9 @@ The md5hash states from previous run are imported from the file 'tmp_downloads_$
 `cd ~/Public/ZXINFO/zxinfo-hash-check && node index.js --output ~/Public/ZXINFO/zxinfo-data/release-$ZXDB_NEW/`
 
 ### Update md5hash values with additional details from other sites
+- zx81stuff.org.uk
+`node update_extra_repro.js --file extra_repos/zx81stuff.co.uk.csv && cp -R data/md5hash ../zxinfo-es/data`
 
-```
-
-### clean up
-cd ~/Public/ZXINFO/zxinfo-hash-check && find data/md5hash/ -type f -name "*.json" -exec rm -rf {} \;
-
-node index.js
-
-# update with extra repos and copy md5hash to data folder
-# - zx81stuff
-node update_extra_repro.js --file extra_repos/zx81stuff.co.uk.csv && cp -R data/md5hash ../zxinfo-es/data
-```
 When finished the following new files are created:
 - notfound.txt - list of files not found or with errors
 - 'data/md5hash' - JSON files to be imported into Elasticsearch
