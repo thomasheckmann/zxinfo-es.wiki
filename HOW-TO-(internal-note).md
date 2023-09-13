@@ -55,10 +55,10 @@ The md5hash states from previous run are imported from the file 'tmp_downloads_$
 
 Re-generate all hash5
 ```
-cd ../assets && ./syncSC.sh
+cd cd ~/Public/ZXINFO/assets && ./syncSC.sh
 
 ### clean up
-cd ../zxinfo-hash-check && find data/md5hash/ -type f -name "*.json" -exec rm -rf {} \;
+cd cd ~/Public/ZXINFO/zxinfo-hash-check && find data/md5hash/ -type f -name "*.json" -exec rm -rf {} \;
 
 node index.js
 
