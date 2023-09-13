@@ -53,9 +53,13 @@ The 'assets' folder should contain all files from the following 'repositories':
 
 The md5hash states from previous run are imported from the file 'tmp_downloads_$ZXDB_OLD.csv' & 'md5db_$ZXDB_OLD.csv', so only changes to downloads are processed. 
 
-Re-generate all hash5
+### Sync assets from SC website
+`cd ~/Public/ZXINFO/assets && ./syncSC.sh`
+
+Create folder for output:
+`mkdir ~/Public/ZXINFO/zxinfo-data/release-$ZXDB_NEW/md5hash`
+
 ```
-cd ~/Public/ZXINFO/assets && ./syncSC.sh
 
 ### clean up
 cd ~/Public/ZXINFO/zxinfo-hash-check && find data/md5hash/ -type f -name "*.json" -exec rm -rf {} \;
