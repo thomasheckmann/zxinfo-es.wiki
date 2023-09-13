@@ -64,7 +64,8 @@ The md5hash states from previous run are imported from the file 'tmp_downloads_$
 
 ### Update md5hash values with additional details from other sites
 - zx81stuff.org.uk
-`node update_extra_repro.js --file extra_repos/zx81stuff.co.uk.csv && cp -R data/md5hash ../zxinfo-es/data`
+
+`node update_extra_repro.js --file extra_repos/zx81stuff.co.uk.csv --output ~/Public/ZXINFO/zxinfo-data/release-$ZXDB_NEW/`
 
 When finished the following new files are created:
 - notfound.txt - list of files not found or with errors
