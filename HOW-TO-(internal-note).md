@@ -23,6 +23,11 @@ cd ~/Public/ZXINFO && source ./setENV.sh && echo $ZXDB_NEW
 ```
 Check $ZXDB_NEW is set correct
 
+Create new directory for generated files for this relase:
+```
+mkdir ~/Public/ZXINFO/zxinfo-data/release-$ZXDB_NEW
+```
+
 ## Populate mariaDB with latest ZXDB
 Latest ZXDB are available on it's [github page](https://github.com/zxdb/ZXDB) together with detailed documentation. Notice the version number for ZXDB_mysql.sql - for example 1.0.83 (we will refer to this later as ZXDB version).
 
