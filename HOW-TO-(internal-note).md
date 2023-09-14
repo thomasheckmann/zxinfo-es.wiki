@@ -74,7 +74,7 @@ When finished the following new files are created:
 ## Create entries
 ```
 mkdir ~/Public/ZXINFO/zxinfo-data/release-$ZXDB_NEW/entries
-cd ../zxinfo-es && node --max-old-space-size=8192 create-entries-documents.js --all
+cd ../zxinfo-es && node --max-old-space-size=8192 create-entries-documents.js --all --output ~/Public/ZXINFO/zxinfo-data/release-$ZXDB_NEW/
 
 ```
 **NOTE:**
@@ -102,7 +102,7 @@ Import the generated JSON into Elasticsearch
 Screenshot references in the zxscreen.txt file (create when generation JSON documents) needs to be converted from .scr to .png/gif (.gif if flash is used). Cleanup before processing screens are recommended.
 
 ```
-find data/screens/ -type f -name "*.json" -exec rm -rf {} \;
+mkdir ~/Public/ZXINFO/zxinfo-data/release-$ZXDB_NEW/screens
 
 (cd UpdateScreens && php convert.php) && node update-new-screens.js data/screens/ && node update-md5hash.js data/md5hash/
 ```
