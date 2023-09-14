@@ -73,6 +73,7 @@ When finished the following new files are created:
 
 ## Create entries
 ```
+mkdir ~/Public/ZXINFO/zxinfo-data/release-$ZXDB_NEW/entries
 cd ../zxinfo-es && node --max-old-space-size=8192 create-entries-documents.js --all
 
 ```
