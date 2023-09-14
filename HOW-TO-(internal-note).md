@@ -104,7 +104,7 @@ Screenshot references in the zxscreen.txt file (create when generation JSON docu
 ```
 mkdir ~/Public/ZXINFO/zxinfo-data/release-$ZXDB_NEW/screens
 
-(cd UpdateScreens && php convert.php) && node update-new-screens.js data/screens/ && node update-md5hash.js data/md5hash/
+(cd UpdateScreens && php convert.php) && node update-new-screens.js ~/Public/ZXINFO/zxinfo-data/release-$ZXDB_NEW/screens/ && node update-md5hash.js ~/Public/ZXINFO/zxinfo-data/release-$ZXDB_NEW/md5hash/
 ```
 
 # PREPARE new release
