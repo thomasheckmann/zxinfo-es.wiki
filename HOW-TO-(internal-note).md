@@ -107,6 +107,14 @@ mkdir ~/Public/ZXINFO/zxinfo-data/release-$ZXDB_NEW/screens
 (cd UpdateScreens && php convert.php) && node update-new-screens.js ~/Public/ZXINFO/zxinfo-data/release-$ZXDB_NEW/screens/ && node update-md5hash.js ~/Public/ZXINFO/zxinfo-data/release-$ZXDB_NEW/md5hash/
 ```
 
+## Text scanning (BETA)
+Make sure fontFiles[] in screen_scanner.js contains all fonts.
+````
+cd ~/Public/ZXINFO/SCR
+node index.js --all 2>info.txt
+node update-textscan.js output/textscan/
+````
+
 # PREPARE new release
 ## Update swagger (api)
 ```
