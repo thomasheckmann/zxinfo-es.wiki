@@ -110,7 +110,7 @@ mkdir ~/Public/ZXINFO/zxinfo-data/release-$ZXDB_NEW/screens
 ## Text scanning (BETA)
 Make sure fontFiles[] in screen_scanner.js contains all fonts.
 ````
-~/Public/ZXINFO/SCRTextScanner/
+cd ~/Public/ZXINFO/SCRTextScanner/
 node index.js --all 2>info.txt
 node update-textscan.js output/textscan/
 ````
