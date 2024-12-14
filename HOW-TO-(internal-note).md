@@ -174,14 +174,26 @@ cd ../assets && ./update_ZXINFO.sh
 cd ../zxinfo-es/Scripts/transfer && ./export_zxinfo.sh
 
 # remote to ES host and import new ES instance
-ssh -i ~/.ssh/thishost-rsync-key kolbeck@135.181.195.52
-screen -dr
-cd ~/git/zxinfo-es/scripts/transfer/ && ./import_zxinfo.sh
+ssh docker@zxinfo.dk
+cd es-import
+./import_zxinfo.sh
 
-# update swagger/API info
-cd ~/git/zxinfo-api-v3/ && git pull
-ctrl-a d (detach screen)
-logout
+# update swagger/API info (v4)
+cd ~/api.zxinfo.dk/zxinfo-api-v3
+git branch (check for v4)
+git pull
+
+cd ~/api.zxinfo.dk
+UID_GID="$(id -u):$(id -g)" docker compose up -d --no-deps --build zxinfo-api-v3
+
+# web app
+cd ~zxinfo.dk/zxinfo-vue
+git branch (check for v4)
+git pull
+
+cd ~zxinfo.dk/zxinfo-vue
+UID_GID="$(id -u):$(id -g)" docker compose up -d --no-deps --build zxinfo-vue
+
 
 # Check deployment on: https://api.zxinfo.dk/v3/ (check update date)
 
