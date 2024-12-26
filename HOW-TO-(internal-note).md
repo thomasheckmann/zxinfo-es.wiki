@@ -187,11 +187,11 @@ cd ~/api.zxinfo.dk
 UID_GID="$(id -u):$(id -g)" docker compose up -d --no-deps --build zxinfo-api-v3
 
 # web app
-cd ~zxinfo.dk/zxinfo-vue
+cd ~/zxinfo.dk/zxinfo-vue
 git branch (check for v4)
 git pull
 
-cd ~zxinfo.dk/zxinfo-vue
+cd ~/zxinfo.dk/zxinfo-vue
 UID_GID="$(id -u):$(id -g)" docker compose up -d --no-deps --build zxinfo-vue
 
 
@@ -208,11 +208,30 @@ cd ./git/zxinfo-vue && git pull && docker-compose up -d --no-deps --build zxinfo
 # UPDATE zxinfo-api-5 (BETA)
 ```
 # transfer elasticsearch files to @zxinfo.dk
-rsync
+rsync -avz zxinfo_games*.txt -e 'ssh -i ~/.ssh/thishost-rsync-key' docker@zxinfo.dk:/home/docker/zxinfo-api-v5/es-import/
 
+ssh docker@zxinfo.dk
+cd zxinfo-api-v5
+docker compose up -d zxinfo-api-v5 --build --no-deps
+
+# attach to container
+docker exec -ti zxinfo-api-v5-zxinfo-api-v5-1 sh
+
+cd /es-import
+sh import_zxinfo.sh
 ```
 # Clean up Elastic
 Use 'elasticvue' with 'http://internal.zxinfo.dk/e/' port 80.
+
+Avoid yellow shards.
+````
+PUT /_settings
+{
+  "index": {
+    "number_of_replicas": 0
+  }
+}
+````
 
 ```
 ssh -i ~/.ssh/thishost-rsync-key kolbeck@135.181.195.52
