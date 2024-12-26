@@ -142,14 +142,14 @@ Switch back to newly created ES instance
 
 ```
 # start API
-cd ../zxinfo-api-v3/
+cd ~/Public/ZXINFO/zxinfo-api-v3/
 NODE_ENV=development PORT=8300 DEBUG=zxinfo-api-v3:* nodemon --ignorpublic/javascripts/config.js --exec 'yarn start'
 
 # TEST API
-cd ../zxinfo-api-v3 && node --test
+cd ~/Public/ZXINFO/zxinfo-api-v3 && node --test
 
 # start webapp
-cd ../zxinfo-vue/ && NODE_OPTIONS=--openssl-legacy-provider yarn run serve
+cd ~/Public/ZXINFO/zxinfo-vue/ && NODE_OPTIONS=--openssl-legacy-provider yarn run serve
 ```
 
 # Test local setup
@@ -205,7 +205,15 @@ ssh  -i ~/.ssh/thishost-rsync-key kolbeck@zxinfo.dk
 cd ./git/zxinfo-vue && git pull && docker-compose up -d --no-deps --build zxinfo-vue
 ```
 
+# UPDATE zxinfo-api-5 (BETA)
+```
+# transfer elasticsearch files to @zxinfo.dk
+rsync
+
+```
 # Clean up Elastic
+Use 'elasticvue' with 'http://internal.zxinfo.dk/e/' port 80.
+
 ```
 ssh -i ~/.ssh/thishost-rsync-key kolbeck@135.181.195.52
 screen -dr
