@@ -32,5 +32,72 @@ mkdir ~/Public/ZXINFO/zxinfo-data/release-$ZXDB_NEW
 ```
 
 # Populate mariaDB with latest ZXDB
-NEEDS REWRITE
+NEEDS REWRITE - see section for SPECTRUMCOMPUTING ZXDB update
+- how to add ZXInfo version + tmp.tosec (2023)
 
+````
+-- Adjust for ZXDB version
+-- Run in myphpAdmin
+CREATE TABLE zxdb-1.0.211.zxinfo_version ( version VARCHAR(16) NOT NULL );
+INSERT INTO zxinfo_version (version) VALUES ('1.0.211');
+````
+Import tosec_2023.txt `(FORMAT: CSV using LOAD DATA, seperator \t)`
+
+
+## Update md5 checksum for all files
+The 'assets' folder should contain all files from the following 'repositories':
+- spectrumcomputing.co.uk (spectrumcomputing.co.uk) (run syncSC.sh to syncronize)
+- WOS June 2017 archive (World of Spectrum June 2017 Mirror)
+- TOSEC 2020 Archive (TOSEC_2020)
+
+The md5hash states from previous run are imported from the file 'tmp_downloads_$ZXDB_OLD.csv' & 'md5db_$ZXDB_OLD.csv', so only changes to downloads are processed. 
+
+### Sync assets from SC website
+`cd ~/Public/ZXINFO/assets && ./syncSC.sh`
+
+### Create folder for generated files with md5hash details
+`mkdir ~/Public/ZXINFO/zxinfo-data/release-$ZXDB_NEW/md5hash`
+
+### Generate new set of md5hash files
+`cd ~/Public/ZXINFO/zxinfo-hash-check && node index.js --output ~/Public/ZXINFO/zxinfo-data/release-$ZXDB_NEW/md5hash`
+
+### Update md5hash values with additional details from other sites
+- zx81stuff.org.uk
+
+`node update_extra_repro.js --file extra_repos/zx81stuff.co.uk.csv --output ~/Public/ZXINFO/zxinfo-data/release-$ZXDB_NEW/`
+
+## Create entries
+```
+mkdir ~/Public/ZXINFO/zxinfo-data/release-$ZXDB_NEW/entries
+cd ../zxinfo-es && node --max-old-space-size=8192 create-entries-documents.js --all --output ~/Public/ZXINFO/zxinfo-data/release-$ZXDB_NEW/
+
+```
+**NOTE:**
+
+- Running the create-zxinfo-documents is known to fail, but all documents are created
+- zxscreens.txt contains filenames for screenshots that needs to be converted (later step)
+
+## Mapping and import into Elasicsearch
+A running instance of Elasticsearch must be running, for example use the setup supplied and if upgrading a cleanup is recommended:
+
+Import the generated JSON into Elasticsearch (check esConfig and settings.sh for PORT and HOST)
+```
+(cd ./Scripts/ && ./createEntries.sh)
+```
+
+## Convert entry screenshots and import md5hash
+Screenshot references in the zxscreen.txt file (create when generation JSON documents) needs to be converted from .scr to .png/gif (.gif if flash is used). Cleanup before processing screens are recommended.
+
+```
+mkdir ~/Public/ZXINFO/zxinfo-data/release-$ZXDB_NEW/screens
+
+(cd UpdateScreens && php convert.php) && node update-new-screens.js ~/Public/ZXINFO/zxinfo-data/release-$ZXDB_NEW/screens/ && node update-md5hash.js ~/Public/ZXINFO/zxinfo-data/release-$ZXDB_NEW/md5hash/
+```
+
+## Text scanning (BETA)
+Make sure fontFiles[] in screen_scanner.js contains all fonts.
+````
+cd ~/Public/ZXINFO/zxinfo-text-scan/
+node index.js --all 2>info.txt
+node update-textscan.js output/textscan/
+````
