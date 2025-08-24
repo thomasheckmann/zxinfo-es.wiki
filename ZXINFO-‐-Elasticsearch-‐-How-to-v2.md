@@ -3,12 +3,13 @@
 Basic requirements:
 
 * [Docker Desktop](https://www.docker.com/get-started/)
-* nodeJS v18
-* (optional) [nvm](https://github.com/nvm-sh/nvm) - for managing multiple version of nodeJS
+* nodeJS v18 - (optional) [nvm](https://github.com/nvm-sh/nvm) - for managing multiple version of nodeJS
+* local updated version of ZXDB
 
 ## Creating the Elasticsearch instance for ZXInfo API requires the following steps:
 
 * populate mariaDB with latest ZXDB
+* add ZXINFO additional info, such as ZXDB version and TOSEC table
 * create JSON for all entries
 * update JSON with pre-generated screenshots (convert from SCR to PNG/GIF)
 * calculate md5hash for all files in ZXDB (for filecheck endPoint)
@@ -24,7 +25,7 @@ cd ~/Public/ZXINFO && source ./setENV.sh && echo $ZXDB_NEW
 # in case nvm is used, make sure the correct version of nodeJS is being used. Currently the v18.x is being used
 nvm use v18.20.3
 ```
-Check $ZXDB_NEW is set correct
+Check $ZXDB_NEW is set correct as output from the above command.
 
 Create new directory for generated files for this release:
 ```
@@ -32,39 +33,58 @@ mkdir ~/Public/ZXINFO/zxinfo-data/release-$ZXDB_NEW
 ```
 
 # Populate mariaDB with latest ZXDB
-NEEDS REWRITE - see section for SPECTRUMCOMPUTING ZXDB update
-- how to add ZXInfo version + tmp.tosec (2023)
+It is assumed the local ZXDB is already available as part of SC update, other wise see section for SPECTRUMCOMPUTING ZXDB update in SPECTRUMCOMPUTING main repository.
 
+## Adding ZXINFO specific tables
+Add tables for ZXDB version, adjust as needed for latest version.
 ````
 -- Adjust for ZXDB version
 -- Run in myphpAdmin
 CREATE TABLE `zxdb-1.0.216`.zxinfo_version ( version VARCHAR(16) NOT NULL );
 INSERT INTO zxinfo_version (version) VALUES ('1.0.216');
 ````
-Import tosec_2023.txt `(FORMAT: CSV using LOAD DATA, seperator \t)`
 
+Add tables and import data for TOSEC information.
+````
+SET character_set_client = 'utf8';
+
+-- create table for TOSEC reference import
+DROP TABLE IF EXISTS tmp_tosec;
+CREATE TABLE tmp_tosec (
+  zxdb_id int(11) DEFAULT NULL,
+  path varchar(250) COLLATE utf8_bin
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_bin;
+````
+
+Now use phpMyAdmin to import the `./zxinfo-db/ZXInfoExt/TOSEC/tosec_2023.txt` into the table 'tmp_tosec' with the following settings:
+- CVS using LOAD DATA
+- Columns separated with: '\t'
 
 ## Update md5 checksum for all files
-The 'assets' folder should contain all files from the following 'repositories':
+ZXINFO maintains a full set of md5 hash for all files known from the following sources:
 - spectrumcomputing.co.uk (spectrumcomputing.co.uk) (run syncSC.sh to syncronize)
 - WOS June 2017 archive (World of Spectrum June 2017 Mirror)
 - TOSEC 2020 Archive (TOSEC_2020)
+- Custom sources such as ZX81stuff.co.uk
 
-The md5hash states from previous run are imported from the file 'tmp_downloads_$ZXDB_OLD.csv' & 'md5db_$ZXDB_OLD.csv', so only changes to downloads are processed. 
+The 'assets' folder should contain all files needed,
 
-### Sync assets from SC website
+### (1) Sync assets from SC website
+Updates all assets from SC:
 `cd ~/Public/ZXINFO/assets && ./syncSC.sh`
 
-### Create folder for generated files with md5hash details
+### (2) Create folder for generated files with md5hash details
 `mkdir ~/Public/ZXINFO/zxinfo-data/release-$ZXDB_NEW/md5hash`
 
-### Generate new set of md5hash files
+### (3) Generate new set of md5hash files
 `cd ~/Public/ZXINFO/zxinfo-hash-check && node index.js --output ~/Public/ZXINFO/zxinfo-data/release-$ZXDB_NEW/md5hash`
 
-### Update md5hash values with additional details from other sites
+### (4) Update md5hash values with additional details from other sites
 - zx81stuff.org.uk
 
-`node update_extra_repro.js --file extra_repos/zx81stuff.co.uk.csv --output ~/Public/ZXINFO/zxinfo-data/release-$ZXDB_NEW/`
+````
+node update_extra_repro.js --file extra_repos/zx81stuff.co.uk.csv --output ~/Public/ZXINFO/zxinfo-data/release-$ZXDB_NEW/
+````
 
 ## Create entries
 ```
