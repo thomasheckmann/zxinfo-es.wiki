@@ -38,8 +38,8 @@ NEEDS REWRITE - see section for SPECTRUMCOMPUTING ZXDB update
 ````
 -- Adjust for ZXDB version
 -- Run in myphpAdmin
-CREATE TABLE zxdb-1.0.211.zxinfo_version ( version VARCHAR(16) NOT NULL );
-INSERT INTO zxinfo_version (version) VALUES ('1.0.211');
+CREATE TABLE `zxdb-1.0.216`.zxinfo_version ( version VARCHAR(16) NOT NULL );
+INSERT INTO zxinfo_version (version) VALUES ('1.0.216');
 ````
 Import tosec_2023.txt `(FORMAT: CSV using LOAD DATA, seperator \t)`
 
