@@ -98,7 +98,14 @@ cd ../zxinfo-es && node --max-old-space-size=8192 create-entries-documents.js --
 - zxscreens.txt contains filenames for screenshots that needs to be converted (later step)
 
 ## Mapping and import into Elasicsearch
-A running instance of Elasticsearch must be running, for example use the setup supplied and if upgrading a cleanup is recommended:
+A running instance of Elasticsearch must be running, for example use the setup supplied and if upgrading a cleanup is recommended.
+
+For setting up recommended local environment using docker, start a new terminal:
+````bash
+cd ~/Public/HETZNER_SITES/NEW_ZXINFO
+UID_GID="$(id -u):$(id -g)" docker compose -f docker-compose.local.yml -p zxinfo_local up -d
+````
+Elasticsearch is now running on port 9400. *NOTE* If intended to fully run/develop API v5, add `zxinfo` as alias on the `zxinfo-*` index.
 
 Import the generated JSON into Elasticsearch (check esConfig and settings.sh for PORT and HOST)
 ```
@@ -123,11 +130,25 @@ node update-textscan.js output/textscan/
 ````
 
 # Starting ZXINFO & Run API Tests
-```
-cd ~/Public/HETZNER_SITES/NEW_ZXINFO
-UID_GID="$(id -u):$(id -g)" docker compose -f docker-compose.local.yml -p zxinfo up -d
+
+## API v3 (v4 branch) - used by Website
+
+````bash
+nvm use v18.20.3
+cd ~/Public/HETZNER_SITES/NEW_ZXINFO/zxinfo-api-v3
+DEBUG=zxinfo-api-v3:* NODE_ENV=development PORT=8300 nodemon --ignorpublic/javascripts/config.js --exec 'yarn start'
+````
+API v3 now runs on port 8300 - test by pointing your browser to: http://localhost:8300/v3/search?query=head&titlesonly=false&mode=compact&size=25&offset=0&sort=rel_desc
+
 cd ~/Public/HETZNER_SITES/NEW_ZXINFO/zxinfo-api-v3 && node --test
-```
+
+## API v5 - new typeahead, used by spectrumcomputing.co.uk (requires zxinfo-search index populated)
+
+````bash
+nvm use v20.16.0
+cd ~/Public/HETZNER_SITES/NEW_ZXINFO/zxinfo-api-v5
+DEBUG=zxinfo-api* NODE_ENV=development PORT=8400 node node_modules/nodemon/bin/nodemon.js
+````
 
 # PREPARE new release
 ## Update swagger (api)
