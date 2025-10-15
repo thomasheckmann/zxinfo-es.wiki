@@ -54,14 +54,14 @@ nvm use v18.20.3
 ### Generate MD5 for TOSEC 2020 & 2023 (should only be done once!):
 ````bash
 cd generate-hash
-node index-tosec.js --file tosec_2020.txt --tosec 2020 | tee output.txt 2>skipped.txt && sort output.txt >output-tosec-2020.txt
-node index-tosec.js --dir ../TOSEC_2023_ZXDB --tosec 2023 | tee output.txt 2>skipped.txt && sort output.txt >output-tosec-2023.txt
+node index-tosec.js --file tosec_2020.txt --tosec 2020 2>skipped.txt | tee output.txt && sort output.txt >output-tosec-2020.txt
+node index-tosec.js --dir ../TOSEC_2023_ZXDB --tosec 2023 2>skipped.txt | tee output.txt && sort output.txt >output-tosec-2023.txt
 ````
 
 ### Generate MD5 for ZXDB assets (after each ZXDB update):
 ````bash
 cd generate-hash
-node index-zxdb.js --all | tee output.txt 2>skipped.txt && sort output.txt >output-zxdb-$ZXDB_NEW.txt
+node index-zxdb.js --all 2>skipped.txt | tee output.txt && sort output.txt >output-zxdb-$ZXDB_NEW.txt
 ````
 
 ### Generate MD5 json for everything (merges with existing and removes duplicates):
