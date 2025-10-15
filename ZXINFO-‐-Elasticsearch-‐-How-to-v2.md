@@ -86,48 +86,6 @@ CREATE TABLE `zxdb-1.0.216`.zxinfo_version ( version VARCHAR(16) NOT NULL );
 INSERT INTO zxinfo_version (version) VALUES ('1.0.216');
 ````
 
-Add tables and import data for TOSEC information.
-````
-SET character_set_client = 'utf8';
-
--- create table for TOSEC reference import
-DROP TABLE IF EXISTS tmp_tosec;
-CREATE TABLE tmp_tosec (
-  zxdb_id int(11) DEFAULT NULL,
-  path varchar(250) COLLATE utf8_bin
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_bin;
-````
-
-Now use phpMyAdmin to import the `./zxinfo-db/ZXInfoExt/TOSEC/tosec_2023.txt` into the table 'tmp_tosec' with the following settings:
-- CVS using LOAD DATA
-- Columns separated with: '\t'
-
-## Update md5 checksum for all files
-ZXINFO maintains a full set of md5 hash for all files known from the following sources:
-- spectrumcomputing.co.uk (spectrumcomputing.co.uk) (run syncSC.sh to syncronize)
-- WOS June 2017 archive (World of Spectrum June 2017 Mirror)
-- TOSEC 2020 Archive (TOSEC_2020)
-- Custom sources such as ZX81stuff.co.uk
-
-The 'assets' folder should contain all files needed,
-
-### (1) Sync assets from SC website
-Updates all assets from SC:
-`cd ~/Public/ZXINFO/assets && ./syncSC.sh`
-
-### (2) Create folder for generated files with md5hash details
-`mkdir ~/Public/ZXINFO/zxinfo-data/release-$ZXDB_NEW/md5hash`
-
-### (3) Generate new set of md5hash files
-`cd ~/Public/ZXINFO/zxinfo-hash-check && node index.js --output ~/Public/ZXINFO/zxinfo-data/release-$ZXDB_NEW/md5hash`
-
-### (4) Update md5hash values with additional details from other sites
-- zx81stuff.org.uk
-
-````
-node update_extra_repro.js --file extra_repos/zx81stuff.co.uk.csv --output ~/Public/ZXINFO/zxinfo-data/release-$ZXDB_NEW/
-````
-
 ## Create entries
 ```
 mkdir ~/Public/ZXINFO/zxinfo-data/release-$ZXDB_NEW/entries
