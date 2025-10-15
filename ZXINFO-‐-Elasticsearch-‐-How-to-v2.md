@@ -22,7 +22,7 @@ For setting up recommended local environment using docker, start a new terminal:
 cd ~/Public/HETZNER_SITES/NEW_ZXINFO
 UID_GID="$(id -u):$(id -g)" docker compose -f docker-compose.local.yml -p zxinfo_local up -d
 ````
-Elasticsearch is now running on port 9400. *NOTE* If intended to fully run/develop API v5, add `zxinfo` as alias on the `zxinfo-*` index.
+Elasticsearch is now running on port 9400. *NOTE* If intended to fully run/develop API v5, add `zxinfo` as alias on the `zxinfo-*` index when data has been imported.
 
 ## Setup NodeJS environment
 The programs needed to create the data files, needs to know what version of ZXDB it's building for - as well as what was the last published version.
