@@ -85,11 +85,25 @@ Add tables for ZXDB version, adjust as needed for latest version.
 CREATE TABLE `zxdb-1.0.216`.zxinfo_version ( version VARCHAR(16) NOT NULL );
 INSERT INTO zxinfo_version (version) VALUES ('1.0.216');
 ````
+Add tables and import data for TOSEC information.
+````
+SET character_set_client = 'utf8';
+-- create table for TOSEC reference import
+DROP TABLE IF EXISTS tmp_tosec;
+CREATE TABLE tmp_tosec (
+  zxdb_id int(11) DEFAULT NULL,
+  path varchar(250) COLLATE utf8_bin
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_bin;
+````
+
+Now use phpMyAdmin to import the `./zxinfo-db/ZXInfoExt/TOSEC/tosec_2023.txt` into the table 'tmp_tosec' with the following settings:
+- CVS using LOAD DATA
+- Columns separated with: '\t'
 
 ## Create entries
 ```
 mkdir ~/Public/ZXINFO/zxinfo-data/release-$ZXDB_NEW/entries
-cd ../zxinfo-es && node --max-old-space-size=8192 create-entries-documents.js --all --output ~/Public/ZXINFO/zxinfo-data/release-$ZXDB_NEW/
+cd ~/Public/ZXINFO/zxinfo-es && node --max-old-space-size=8192 create-entries-documents.js --all --output ~/Public/ZXINFO/zxinfo-data/release-$ZXDB_NEW/
 
 ```
 **NOTE:**
