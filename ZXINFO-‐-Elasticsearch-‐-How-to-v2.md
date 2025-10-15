@@ -33,7 +33,7 @@ vi ~/Public/ZXINFO/zxinfo-es/.env
 cd ~/Public/ZXINFO && source ./setENV.sh && echo $ZXDB_NEW
 
 # in case nvm is used, make sure the correct version of nodeJS is being used. Currently the v18.x is being used
-nvm use v18.20.3
+nvm use v22.19.0
 ```
 Check $ZXDB_NEW is set correct as output from the above command.
 
@@ -48,7 +48,7 @@ Data depend on updated assets from old WoS, SpectrumComputing, TOSEC and a few o
 ### Update assets from SpectrumComputing
 ````bash
 cd ~/Public/ZXINFO/assets && ./syncSC.sh
-nvm use v18.20.3
+nvm use v22.19.0
 ````
 
 ### Generate MD5 for TOSEC 2020 & 2023 (should only be done once!):
@@ -66,8 +66,11 @@ node index-zxdb.js --all 2>skipped-zxdb-$ZXDB_NEW.txt | tee output.txt && sort o
 
 ### Generate MD5 json for everything (merges with existing and removes duplicates):
 ````bash
-node md5hash2json.js --input output-tosec-2020.txt --output test-data
-node md5hash2json.js --input output-tosec-2023.txt --output test-data
+mkdir ~/Public/ZXINFO/zxinfo-data/release-$ZXDB_NEW/md5hash
+
+node md5hash2json.js --input output-tosec-2020.txt --output ~/Public/ZXINFO/zxinfo-data/release-$ZXDB_NEW/md5hash
+node md5hash2json.js --input output-tosec-2023.txt --output ~/Public/ZXINFO/zxinfo-data/release-$ZXDB_NEW/md5hash
+node md5hash2json.js --input output-zxdb-1.0.220.txt --output ~/Public/ZXINFO/zxinfo-data/release-$ZXDB_NEW/md5hash
 ````
 
 # Populate mariaDB with latest ZXDB
