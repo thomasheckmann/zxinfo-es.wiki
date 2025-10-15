@@ -140,7 +140,11 @@ DEBUG=zxinfo-api-v3:* NODE_ENV=development PORT=8300 nodemon --ignorpublic/javas
 ````
 API v3 now runs on port 8300 - test by pointing your browser to: http://localhost:8300/v3/search?query=head&titlesonly=false&mode=compact&size=25&offset=0&sort=rel_desc
 
+Run automated test to ensure Elasicsearch has been populated correctly:
+````bash
+nvm use v18.20.3
 cd ~/Public/HETZNER_SITES/NEW_ZXINFO/zxinfo-api-v3 && node --test
+````
 
 ## API v5 - new typeahead, used by spectrumcomputing.co.uk (requires zxinfo-search index populated)
 
