@@ -24,32 +24,6 @@ UID_GID="$(id -u):$(id -g)" docker compose -f docker-compose.local.yml -p zxinfo
 ````
 Elasticsearch is now running on port 9400. *NOTE* If intended to fully run/develop API v5, add `zxinfo` as alias on the `zxinfo-*` index when data has been imported.
 
-## Synchronize assets and generate MD5 hash
-Data depend on updated assets from old WoS, SpectrumComputing, TOSEC and a few other sources.
-
-### Update assets from SpectrumComputing
-````bash
-cd ~/Public/ZXINFO/assets && ./syncSC.sh
-````
-
-### Generate MD5 for TOSEC 2020 & 2023 (should only be done once!):
-````bash
-cd generate-hash
-node index-tosec.js --file tosec_2020.txt --tosec 2020 | tee output.txt 2>skipped.txt && sort output.txt >output-tosec-2020.txt
-node index-tosec.js --dir ../TOSEC_2023_ZXDB --tosec 2023 | tee output.txt 2>skipped.txt && sort output.txt >output-tosec-2023.txt
-````
-
-### Generate MD5 for ZXDB assets (after each ZXDB update):
-````bash
-cd generate-hash
-````
-
-### Generate MD5 json for everything (merges with existing and removes duplicates):
-````bash
-node md5hash2json.js --input output-tosec-2020.txt --output test-data
-node md5hash2json.js --input output-tosec-2023.txt --output test-data
-````
-
 ## Setup NodeJS environment
 The programs needed to create the data files, needs to know what version of ZXDB it's building for - as well as what was the last published version.
 
@@ -67,6 +41,34 @@ Create new directory for generated files for this release:
 ```
 mkdir ~/Public/ZXINFO/zxinfo-data/release-$ZXDB_NEW
 ```
+
+## Synchronize assets and generate MD5 hash
+Data depend on updated assets from old WoS, SpectrumComputing, TOSEC and a few other sources.
+
+### Update assets from SpectrumComputing
+````bash
+cd ~/Public/ZXINFO/assets && ./syncSC.sh
+nvm use v18.20.3
+````
+
+### Generate MD5 for TOSEC 2020 & 2023 (should only be done once!):
+````bash
+cd generate-hash
+node index-tosec.js --file tosec_2020.txt --tosec 2020 | tee output.txt 2>skipped.txt && sort output.txt >output-tosec-2020.txt
+node index-tosec.js --dir ../TOSEC_2023_ZXDB --tosec 2023 | tee output.txt 2>skipped.txt && sort output.txt >output-tosec-2023.txt
+````
+
+### Generate MD5 for ZXDB assets (after each ZXDB update):
+````bash
+cd generate-hash
+node index-zxdb.js --all | tee output.txt 2>skipped.txt && sort output.txt >output-zxdb-$ZXDB_NEW.txt
+````
+
+### Generate MD5 json for everything (merges with existing and removes duplicates):
+````bash
+node md5hash2json.js --input output-tosec-2020.txt --output test-data
+node md5hash2json.js --input output-tosec-2023.txt --output test-data
+````
 
 # Populate mariaDB with latest ZXDB
 It is assumed the local ZXDB is already available as part of SC update, other wise see section for SPECTRUMCOMPUTING ZXDB update in SPECTRUMCOMPUTING main repository.
