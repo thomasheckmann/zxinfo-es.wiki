@@ -71,6 +71,7 @@ mkdir ~/Public/ZXINFO/zxinfo-data/release-$ZXDB_NEW/md5hash
 node md5hash2json.js --input output-tosec-2020.txt --output ~/Public/ZXINFO/zxinfo-data/release-$ZXDB_NEW/md5hash
 node md5hash2json.js --input output-tosec-2023.txt --output ~/Public/ZXINFO/zxinfo-data/release-$ZXDB_NEW/md5hash
 node md5hash2json.js --input output-zxdb-$ZXDB_NEW.txt --output ~/Public/ZXINFO/zxinfo-data/release-$ZXDB_NEW/md5hash
+node md5hash2json.js --input zx81stuff.co.uk.tsv --output ~/Public/ZXINFO/zxinfo-data/release-$ZXDB_NEW/md5hash
 ````
 
 # Populate mariaDB with latest ZXDB
