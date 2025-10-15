@@ -32,13 +32,23 @@ Update assets from SpectrumComputing
 cd ~/Public/ZXINFO/assets && ./syncSC.sh
 ````
 
-Generate Assets:
+Generate MD5 for TOSEC 2020 & 2023 (should only be done once!):
 ````bash
 cd generate-hash
+node index-tosec.js --file tosec_2020.txt --tosec 2020 | tee output.txt 2>skipped.txt && sort output.txt >output-tosec-2020.txt
 node index-tosec.js --dir ../TOSEC_2023_ZXDB --tosec 2023 | tee output.txt 2>skipped.txt && sort output.txt >output-tosec-2023.txt
 ````
 
+Generate MD5 for ZXDB assets (after each ZXDB update):
+````bash
+cd generate-hash
+````
 
+Generate MD5 json for everything (merges with existing and removes duplicates):
+````bash
+node md5hash2json.js --input output-tosec-2020.txt --output test-data
+node md5hash2json.js --input output-tosec-2023.txt --output test-data
+````
 
 ## Setup NodeJS environment
 The programs needed to create the data files, needs to know what version of ZXDB it's building for - as well as what was the last published version.
