@@ -14,6 +14,16 @@ Basic requirements:
 * update JSON with pre-generated screenshots (convert from SCR to PNG/GIF)
 * calculate md5hash for all files in ZXDB (for filecheck endPoint)
 
+## Setup Elasticsearch container
+A running instance of Elasticsearch must be running, for example use the setup supplied and if upgrading a cleanup is recommended.
+
+For setting up recommended local environment using docker, start a new terminal:
+````bash
+cd ~/Public/HETZNER_SITES/NEW_ZXINFO
+UID_GID="$(id -u):$(id -g)" docker compose -f docker-compose.local.yml -p zxinfo_local up -d
+````
+Elasticsearch is now running on port 9400. *NOTE* If intended to fully run/develop API v5, add `zxinfo` as alias on the `zxinfo-*` index.
+
 ## Setup NodeJS environment
 The programs needed to create the data files, needs to know what version of ZXDB it's building for - as well as what was the last published version.
 
@@ -98,15 +108,6 @@ cd ../zxinfo-es && node --max-old-space-size=8192 create-entries-documents.js --
 - zxscreens.txt contains filenames for screenshots that needs to be converted (later step)
 
 ## Mapping and import into Elasicsearch
-A running instance of Elasticsearch must be running, for example use the setup supplied and if upgrading a cleanup is recommended.
-
-For setting up recommended local environment using docker, start a new terminal:
-````bash
-cd ~/Public/HETZNER_SITES/NEW_ZXINFO
-UID_GID="$(id -u):$(id -g)" docker compose -f docker-compose.local.yml -p zxinfo_local up -d
-````
-Elasticsearch is now running on port 9400. *NOTE* If intended to fully run/develop API v5, add `zxinfo` as alias on the `zxinfo-*` index.
-
 Import the generated JSON into Elasticsearch (check esConfig and settings.sh for PORT and HOST)
 ```
 (cd ./Scripts/ && ./createEntries.sh)
