@@ -24,6 +24,22 @@ UID_GID="$(id -u):$(id -g)" docker compose -f docker-compose.local.yml -p zxinfo
 ````
 Elasticsearch is now running on port 9400. *NOTE* If intended to fully run/develop API v5, add `zxinfo` as alias on the `zxinfo-*` index when data has been imported.
 
+## Synchronize assets and generate MD5 hash
+Data depend on updated assets from old WoS, SpectrumComputing, TOSEC and a few other sources.
+
+Update assets from SpectrumComputing
+````bash
+cd ~/Public/ZXINFO/assets && ./syncSC.sh
+````
+
+Generate Assets:
+````bash
+cd generate-hash
+node index-tosec.js --dir ../TOSEC_2023_ZXDB --tosec 2023 | tee output.txt 2>skipped.txt && sort output.txt >output-tosec-2023.txt
+````
+
+
+
 ## Setup NodeJS environment
 The programs needed to create the data files, needs to know what version of ZXDB it's building for - as well as what was the last published version.
 
