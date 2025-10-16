@@ -198,6 +198,8 @@ cd ~/Public/ZXINFO/assets && ./update_ZXINFO.sh
 # export ES instance and transfer to host
 cd ~/Public/HETZNER_SITES/NEW_ZXINFO/es-import && ES_PORT=9400 ./export_zxinfo.sh --games
 
+# Elasticsearch files to import can be found on the server in ~docker/ZXINFO/es-import
+
 # remote to ES host and import new ES instance
 ssh docker@zxinfo.dk
 cd ~/ZXINFO/es-import
