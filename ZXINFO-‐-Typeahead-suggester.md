@@ -1,0 +1,1 @@
+Type ahead suggester, used on SpectrumComputing Quick Search
