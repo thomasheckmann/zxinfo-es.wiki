@@ -20,3 +20,6 @@ docker run -it --rm \
      -v "/Volumes/M2_SSD/kolbeck/Public/ZXINFO/assets/spectrumcomputing.co.uk/zxdb/sinclair/entries/:/tmp/es":ro \
      dadoonet/fscrawler:noocr zxdb --restart --loop 1
 ````
+
+Two ned INDICES should have been created: `zxdb_doc` & `zxdb_doc_folder`
+
