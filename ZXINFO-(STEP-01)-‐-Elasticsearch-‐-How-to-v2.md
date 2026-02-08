@@ -14,11 +14,66 @@ Basic requirements:
 * update JSON with pre-generated screenshots (convert from SCR to PNG/GIF)
 * calculate md5hash for all files in ZXDB (for filecheck endPoint)
 
-## Automated process
+## (1) Automated process for creating new Elasicsearch instance 
 To create a new instance for ZXInfo:
 
 ```bash
 cd ~/Public/ZXINFO && ./create-new-zxinfo-es.sh --version 1.0.231
+```
+See below for detailed instructions, in case something fails and debugging is required.
+
+## (2) PREPARE new release
+### Update swagger (api)
+```
+cd ~/Public/HETZNER_SITES/NEW_ZXINFO/zxinfo-api-v3/public && open -a "Visual Studio Code" swagger_v3.yaml
+- change update date
+
+- check branch is v4...
+git branch
+git add swagger_v3.yaml && git commit -m "ZXDB update" && git push
+```
+
+### Update WebApp (Vue) with What is new
+Creating 'what's new' requires the previous ES instance, which is compared to the newly generated JSON documents. It uses the environment variables ZXDB_NEW & ZXDB_OLD
+
+```
+cd ~/Public/ZXINFO/zxinfo-es/ && node change-log.js && cp news.json ~/Public/HETZNER_SITES/NEW_ZXINFO/zxinfo-vue/src/
+cd ~/Public/HETZNER_SITES/NEW_ZXINFO/zxinfo-vue && open -a "Visual Studio Code" src/views/Home.vue
+- (update date)
+-- check branch is v4...
+git branch
+git add src/news.json src/views/Home.vue && git commit -m "ZXDB update" && git push
+```
+## (3) Publish new Elasicseach Index to ZXInfo
+```bash
+# update assets, e.g. new generated screenshots
+cd ~/Public/ZXINFO/assets && ./update_ZXINFO.sh
+
+# export ES instance and transfer to host
+cd ~/Public/HETZNER_SITES/NEW_ZXINFO/es-import && ES_PORT=9400 ./export_zxinfo.sh --games
+
+# Elasticsearch files to import can be found on the server in ~docker/ZXINFO/es-import
+
+# remote to ES host and import new ES instance
+ssh docker@zxinfo.dk
+cd ~/ZXINFO/es-import
+ES_PORT=9000 ./import_zxinfo.sh
+
+# update swagger/API info (v4)
+cd ~/ZXINFO/zxinfo-api-v3
+git branch (check for v4)
+git pull
+
+cd ~/ZXINFO
+UID_GID="$(id -u):$(id -g)" docker compose -p zxinfo up -d --no-deps --build zxinfo-api-v3
+
+# web app
+cd ~/zxinfo.dk/zxinfo-vue
+git branch (check for v4)
+git pull
+
+cd ~/zxinfo.dk/zxinfo-vue
+UID_GID="$(id -u):$(id -g)" docker compose up -d --no-deps --build zxinfo-vue
 ```
 
 <details>
@@ -169,64 +224,9 @@ cd ~/Public/HETZNER_SITES/NEW_ZXINFO/zxinfo-api-v5
 DEBUG=zxinfo-api* NODE_ENV=development PORT=8400 node node_modules/nodemon/bin/nodemon.js
 ````
 
-# PREPARE new release
-## Update swagger (api)
-```
-cd ~/Public/HETZNER_SITES/NEW_ZXINFO/zxinfo-api-v3/public && open -a "Visual Studio Code" swagger_v3.yaml
-- change update date
-
-- check branch is v4...
-git branch
-git add swagger_v3.yaml && git commit -m "ZXDB update" && git push
-```
-
-## Update WebApp (Vue)
-
-### create what's new
-Creating 'what's new' requires the previous ES instance, which is compared to the newly generated JSON documents. It uses the environment variables ZXDB_NEW & ZXDB_OLD
-
-```
-cd ~/Public/ZXINFO/zxinfo-es/ && node change-log.js && cp news.json ~/Public/HETZNER_SITES/NEW_ZXINFO/zxinfo-vue/src/
-cd ~/Public/HETZNER_SITES/NEW_ZXINFO/zxinfo-vue && open -a "Visual Studio Code" src/views/Home.vue
-- (update date)
--- check branch is v4...
-git branch
-git add src/news.json src/views/Home.vue && git commit -m "ZXDB update" && git push
-```
-
 ## Start WebApp
 ```
 cd ~/Public/HETZNER_SITES/NEW_ZXINFO/zxinfo-vue/ && NODE_OPTIONS=--openssl-legacy-provider yarn run serve
 ```
 Point your browser to localhost:8080 - check date on frontpage and what's new
 
-# Publishing to ZXInfo
-```
-# update assets, e.g. new generated screenshots
-cd ~/Public/ZXINFO/assets && ./update_ZXINFO.sh
-
-# export ES instance and transfer to host
-cd ~/Public/HETZNER_SITES/NEW_ZXINFO/es-import && ES_PORT=9400 ./export_zxinfo.sh --games
-
-# Elasticsearch files to import can be found on the server in ~docker/ZXINFO/es-import
-
-# remote to ES host and import new ES instance
-ssh docker@zxinfo.dk
-cd ~/ZXINFO/es-import
-ES_PORT=9000 ./import_zxinfo.sh
-
-# update swagger/API info (v4)
-cd ~/ZXINFO/zxinfo-api-v3
-git branch (check for v4)
-git pull
-
-cd ~/ZXINFO
-UID_GID="$(id -u):$(id -g)" docker compose -p zxinfo up -d --no-deps --build zxinfo-api-v3
-
-# web app
-cd ~/zxinfo.dk/zxinfo-vue
-git branch (check for v4)
-git pull
-
-cd ~/zxinfo.dk/zxinfo-vue
-UID_GID="$(id -u):$(id -g)" docker compose up -d --no-deps --build zxinfo-vue
