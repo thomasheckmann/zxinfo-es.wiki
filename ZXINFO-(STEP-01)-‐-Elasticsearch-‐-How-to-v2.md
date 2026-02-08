@@ -14,6 +14,15 @@ Basic requirements:
 * update JSON with pre-generated screenshots (convert from SCR to PNG/GIF)
 * calculate md5hash for all files in ZXDB (for filecheck endPoint)
 
+## Automated process
+To create a new instance for ZXInfo:
+
+```bash
+cd ~/Public/ZXINFO && ./create-new-zxinfo-es.sh --version 1.0.231
+```
+
+<details>
+<summary>Details for the update process:</summary>
 ## Setup Elasticsearch container
 A running instance of Elasticsearch must be running, for example use the setup supplied and if upgrading a cleanup is recommended.
 
@@ -133,6 +142,7 @@ cd ~/Public/ZXINFO/zxinfo-text-scan/
 node index.js --all 2>info.txt
 node update-textscan.js output/textscan/
 ````
+</details>
 
 # Starting ZXINFO & Run API Tests
 
