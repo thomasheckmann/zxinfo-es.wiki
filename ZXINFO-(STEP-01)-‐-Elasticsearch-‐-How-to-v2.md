@@ -14,7 +14,7 @@ Basic requirements:
 * update JSON with pre-generated screenshots (convert from SCR to PNG/GIF)
 * calculate md5hash for all files in ZXDB (for filecheck endPoint)
 
-## (1) Automated process for creating new Elasicsearch instance 
+## (1) Automated process for creating new Elasticsearch instance 
 To create a new instance for ZXInfo:
 
 ```bash
