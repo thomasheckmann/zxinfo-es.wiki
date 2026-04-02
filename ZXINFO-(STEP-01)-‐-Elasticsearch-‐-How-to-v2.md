@@ -219,7 +219,7 @@ cd ~/Public/HETZNER_SITES/NEW_ZXINFO/zxinfo-api-v3 && node --test
 ## API v5 - new typeahead, used by spectrumcomputing.co.uk (requires zxinfo-search index populated)
 
 ````bash
-nvm use v20.16.0
+nvm use v22
 cd ~/Public/HETZNER_SITES/NEW_ZXINFO/zxinfo-api-v5
 DEBUG=zxinfo-api* NODE_ENV=development PORT=8400 node node_modules/nodemon/bin/nodemon.js
 ````
