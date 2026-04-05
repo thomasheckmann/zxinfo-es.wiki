@@ -18,14 +18,14 @@ Basic requirements:
 To create a new instance for ZXInfo:
 
 ```bash
-cd ~/Public/ZXINFO && ./create-new-zxinfo-es.sh --version 1.0.231
+cd ~/Public/HETZNER_SITES/ZXINFO/elastic && ./create-new-zxinfo-es.sh --version 1.0.231
 ```
 See below for detailed instructions, in case something fails and debugging is required.
 
 ## (2) PREPARE new release
 ### Update swagger (api)
 ```
-cd ~/Public/HETZNER_SITES/NEW_ZXINFO/zxinfo-api-v3/public && open -a "Visual Studio Code" swagger_v3.yaml
+cd ~/Public/HETZNER_SITES/ZXINFO/backend/zxinfo-api-v3/public && open -a "Visual Studio Code" swagger_v3.yaml
 - change update date
 
 - check branch is v4...
@@ -37,20 +37,20 @@ git add swagger_v3.yaml && git commit -m "ZXDB update" && git push
 Creating 'what's new' requires the previous ES instance, which is compared to the newly generated JSON documents. It uses the environment variables ZXDB_NEW & ZXDB_OLD
 
 ```
-cd ~/Public/ZXINFO/zxinfo-es/ && node change-log.js && cp news.json ~/Public/HETZNER_SITES/NEW_ZXINFO/zxinfo-vue/src/
-cd ~/Public/HETZNER_SITES/NEW_ZXINFO/zxinfo-vue && open -a "Visual Studio Code" src/views/Home.vue
+cd ~/Public/HETZNER_SITES/ZXINFO/elastic/zxinfo-es/ && node change-log.js && cp news.json ~/Public/HETZNER_SITES/ZXINFO/frontend/zxinfo-vue/src/
+cd ~/Public/HETZNER_SITES/ZXINFO/frontend/zxinfo-vue && open -a "Visual Studio Code" src/views/Home.vue
 - (update date)
 -- check branch is v4...
 git branch
 git add src/news.json src/views/Home.vue && git commit -m "ZXDB update" && git push
 ```
-## (3) Publish new Elasicseach Index to ZXInfo
+## (3) Publish new Elasicsearch Index to ZXInfo
 ```bash
 # update assets, e.g. new generated screenshots
-cd ~/Public/ZXINFO/assets && ./update_ZXINFO.sh
+cd ~/Public/HETZNER_SITES/ZXINFO/elastic/assets && ./update_ZXINFO.sh
 
 # export ES instance and transfer to host
-cd ~/Public/HETZNER_SITES/NEW_ZXINFO/es-import && ES_PORT=9400 ./export_zxinfo.sh --games
+cd ~/Public/HETZNER_SITES/ZXINFO/elastic/es-import && ES_PORT=9400 ./export_zxinfo.sh --games
 
 # Elasticsearch files to import can be found on the server in ~docker/ZXINFO/es-import
 
