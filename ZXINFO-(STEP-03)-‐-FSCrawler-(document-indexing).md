@@ -6,18 +6,18 @@ Indexing files for SpectrumComputing / ZXInfo runs in two jobs:
 
 
 ````bash
-cd ~/Public/HETZNER_SITES/NEW_ZXINFO/fscrawler
+cd ~/Public/HETZNER_SITES/ZXINFO/elastic/fscrawler
 
 # INDEX WoS documents, only needed to run once
 docker run -it --rm \
-     -v "$PWD/.fscrawler:/root/.fscrawler" \
-     -v "/Volumes/M2_SSD/kolbeck/Public/ZXINFO/assets/spectrumcomputing.co.uk/pub/sinclair/games-info/:/tmp/es":ro \
+     -v "$PWD/.fscrawler:/home/fscrawler/.fscrawler" \
+     -v "/Volumes/M2_SSD/kolbeck/Public/HETZNER_SITES/ZXINFO/elastic/assets/spectrumcomputing.co.uk/pub/sinclair/games-info/:/tmp/es":ro \
      dadoonet/fscrawler:noocr wos --restart --loop 1
 
 # INDEX ZXDB, needs to be run after every ZXDB/SC updates
 docker run -it --rm \
-     -v "$PWD/.fscrawler:/root/.fscrawler" \
-     -v "/Volumes/M2_SSD/kolbeck/Public/ZXINFO/assets/spectrumcomputing.co.uk/zxdb/sinclair/entries/:/tmp/es":ro \
+     -v "$PWD/.fscrawler:/home/fscrawler/.fscrawler" \
+     -v "/Volumes/M2_SSD/kolbeck/Public/HETZNER_SITES/ZXINFO/elastic/assets/spectrumcomputing.co.uk/zxdb/sinclair/entries/:/tmp/es":ro \
      dadoonet/fscrawler:noocr zxdb --restart --loop 1
 ````
 
