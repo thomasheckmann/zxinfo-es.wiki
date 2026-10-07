@@ -57,7 +57,7 @@ cd ~/Public/HETZNER_SITES/ZXINFO/backend/elastic/es-import && ES_HOST=username:p
 # remote to ES host and import new ES instance
 ssh docker@zxinfo.dk
 cd ~/ZXINFO/es-import
-ES_PORT=9000 ./import_zxinfo.sh
+ES_PORT=9200 ES_HOST=elastic:<password>@localhost ./import_zxinfo.sh
 
 # update swagger/API info (v4)
 cd ~/ZXINFO/zxinfo-api-v3
