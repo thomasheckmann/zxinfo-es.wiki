@@ -18,7 +18,7 @@ Basic requirements:
 To create a new instance for ZXInfo:
 
 ```bash
-cd ~/Public/HETZNER_SITES/ZXINFO/elastic && ./create-new-zxinfo-es.sh --version 1.0.231
+cd ~/Public/HETZNER_SITES/ZXINFO/backend/elastic && ./create-new-zxinfo-es.sh --version 1.0.241
 ```
 See below for detailed instructions, in case something fails and debugging is required.
 
