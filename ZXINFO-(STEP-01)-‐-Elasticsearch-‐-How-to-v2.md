@@ -37,7 +37,7 @@ git add swagger_v3.yaml && git commit -m "ZXDB update" && git push
 Creating 'what's new' requires the previous ES instance, which is compared to the newly generated JSON documents. It uses the environment variables ZXDB_NEW & ZXDB_OLD
 
 ```
-cd ~/Public/HETZNER_SITES/ZXINFO/elastic/zxinfo-es/ && node change-log.js && cp news.json ~/Public/HETZNER_SITES/ZXINFO/frontend/zxinfo-vue/src/
+cd ~/Public/HETZNER_SITES/ZXINFO/backend/elastic/zxinfo-es/ && node change-log.js && cp news.json ~/Public/HETZNER_SITES/ZXINFO/frontend/zxinfo-vue/src/
 cd ~/Public/HETZNER_SITES/ZXINFO/frontend/zxinfo-vue && open -a "Visual Studio Code" src/views/Home.vue
 - (update date)
 -- check branch is v4...
@@ -47,10 +47,10 @@ git add src/news.json src/views/Home.vue && git commit -m "ZXDB update" && git p
 ## (3) Publish new Elasicsearch Index to ZXInfo
 ```bash
 # update assets, e.g. new generated screenshots
-cd ~/Public/HETZNER_SITES/ZXINFO/elastic/assets && ./update_ZXINFO.sh
+cd ~/Public/HETZNER_SITES/ZXINFO/backend/elastic/assets && ./update_ZXINFO.sh
 
 # export ES instance and transfer to host
-cd ~/Public/HETZNER_SITES/ZXINFO/elastic/es-import && ES_PORT=9400 ./export_zxinfo.sh --games
+cd ~/Public/HETZNER_SITES/ZXINFO/backend/elastic/es-import && ES_HOST=username:password@localhost ES_PORT=9200 ./export_zxinfo.sh --games
 
 # Elasticsearch files to import can be found on the server in ~docker/ZXINFO/es-import
 
