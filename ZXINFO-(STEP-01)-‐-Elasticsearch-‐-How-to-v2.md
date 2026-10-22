@@ -70,7 +70,15 @@ cd ~/Public/HETZNER_SITES/ZXINFO/backend/elastic/es-import && ES_HOST=username:p
 ssh docker@zxinfo.dk
 cd ~/ZXINFO/es-import
 ES_PORT=9200 ES_HOST=elastic:<password>@127.0.0.1 ./import_zxinfo.sh
+ES_PORT=9200 ES_HOST=elastic:<password>@127.0.0.1 ./import_magazines.sh
 
+# rebuild webapp
+cd ~/ZXINFO/frontend/zxinfo-vue
+git pull
+cd ~/ZXINFO/
+UID_GID="$(id -u):$(id -g)" docker compose -p zxinfo up -d --no-deps --build webapp
+
+--- OLD DEPRECATED ---
 # update swagger/API info (v4)
 cd ~/ZXINFO/zxinfo-api-v3
 git branch (check for v4)
