@@ -18,12 +18,23 @@ Basic requirements:
 To create a new instance for ZXInfo:
 
 ```bash
-cd ~/Public/HETZNER_SITES/ZXINFO/backend/elastic && ./create-new-zxinfo-es.sh --version 1.0.241
+cd ~/Public/HETZNER_SITES/ZXINFO/backend/elastic && ./create-new-zxinfo-es.sh --version 1.0.242
+cd ~/Public/HETZNER_SITES/ZXINFO/backend/elastic && ./create-new-magazine.sh --version 1.0.242
+
 ```
 See below for detailed instructions, in case something fails and debugging is required.
 
 ## (2) PREPARE new release
 ### Update swagger (api)
+Update swagger.yml with new version and date of latest update.
+```bash
+cd /Volumes/M2_SSD/kolbeck/Public/HETZNER_SITES/ZXINFO/backend/zxinfo-api-v5/docs && open -a "Visual Studio Code" swagger.yml
+
+git add swagger.yml && git commit -m "ZXDB update" && git push
+```
+After a few minutes the new swagger is published to the API documentaion site: https://zxinfo-api.github.io/zxinfo-api-v5/
+
+OLD for v3 -  AND DEPRECATED
 ```
 cd ~/Public/HETZNER_SITES/ZXINFO/backend/zxinfo-api-v3/public && open -a "Visual Studio Code" swagger_v3.yaml
 - change update date
@@ -47,10 +58,11 @@ git add src/news.json src/views/Home.vue && git commit -m "ZXDB update" && git p
 ## (3) Publish new Elasicsearch Index to ZXInfo
 ```bash
 # update assets, e.g. new generated screenshots
-cd ~/Public/HETZNER_SITES/ZXINFO/backend/elastic/assets && ./update_ZXINFO.sh
+cd ~/Public/HETZNER_SITES/ZXINFO/backend/elastic/assets && ZXDB_NEW=1.0.242 ./update_ZXINFO.sh (TODO: update to use .env instead)
 
 # export ES instance and transfer to host
 cd ~/Public/HETZNER_SITES/ZXINFO/backend/elastic/es-import && ES_HOST=username:password@localhost ES_PORT=9200 ./export_zxinfo.sh --games
+cd ~/Public/HETZNER_SITES/ZXINFO/backend/elastic/es-import && ES_HOST=username:password@localhost ES_PORT=9200 ./export_zxinfo.sh --magazines
 
 # Elasticsearch files to import can be found on the server in ~docker/ZXINFO/es-import
 
