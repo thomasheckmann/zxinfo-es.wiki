@@ -18,6 +18,8 @@ Basic requirements:
 To create a new instance for ZXInfo:
 
 ```bash
+# UPDATE .env with correct ZXDB version
+/Volumes/M2_SSD/kolbeck/Public/HETZNER_SITES/ZXINFO/.env
 cd ~/Public/HETZNER_SITES/ZXINFO/backend/elastic && ./create-new-zxinfo-es.sh --version 1.0.242
 cd ~/Public/HETZNER_SITES/ZXINFO/backend/elastic && ./create-new-magazine.sh --version 1.0.242
 
